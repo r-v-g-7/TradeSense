@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:task="http://www.springframework.org/schema/task"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/task
+        http://www.springframework.org/schema/task/spring-task.xsd
+        http://www.springframework.org/schema/tx
+        http://www.springframework.org/schema/tx/spring-tx.xsd">
+
+  <!-- Hybrid config: XML for infra, component scan for services/DAOs -->
+  <context:property-placeholder ignore-unresolvable="true"/>
+  <context:component-scan base-package="com.tradesense.dao.spring"/>
+  <context:component-scan base-package="com.tradesense.trade"/>
+  <context:component-scan base-package="com.tradesense.market"/>
+
+  <!-- H2 embedded + HikariCP pool -->
+  <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+    <property name="jdbcUrl" value="${tradesense.db.url:jdbc:h2:file:C:/Users/Rishab/tradesense-db/tradesense;MODE=MySQL;AUTO_SERVER=TRUE}"/>
+    <property name="username" value="sa"/>
+    <property name="password" value=""/>
+    <property name="driverClassName" value="org.h2.Driver"/>
+    <property name="maximumPoolSize" value="20"/>
+    <property name="poolName" value="tradesense-pool"/>
+  </bean>
+
+  <!-- JdbcTemplate -->
+  <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+    <property name="dataSource" ref="dataSource"/>
+  </bean>
+
+  <!-- Transactions -->
+  <bean id="transactionManager"
+        class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+    <property name="dataSource" ref="dataSource"/>
+  </bean>
+  <tx:annotation-driven transaction-manager="transactionManager"/>
+
+  <!-- Scheduled tasks (equity snapshots, news) -->
+  <task:annotation-driven scheduler="taskScheduler"/>
+  <bean id="taskScheduler" class="org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler">
+    <property name="poolSize" value="2"/>
+    <property name="threadNamePrefix" value="ts-sched-"/>
+  </bean>
+
+  <!-- Raw-JDBC DAOs (classic layer) -->
+  <bean id="connectionManager" class="com.tradesense.dao.ConnectionManager">
+    <constructor-arg ref="dataSource"/>
+  </bean>
+  <bean id="userDao" class="com.tradesense.dao.UserDao">
+    <constructor-arg ref="connectionManager"/>
+  </bean>
+  <bean id="stockDao" class="com.tradesense.dao.StockDao">
+    <constructor-arg ref="connectionManager"/>
+  </bean>
+  <bean id="candleDao" class="com.tradesense.dao.CandleDao">
+    <constructor-arg ref="connectionManager"/>
+  </bean>
+
+  <!-- Market engine singleton -->
+  <bean id="marketEngine" class="com.tradesense.market.MarketEngine"
+        init-method="start"/>
+
+  <!-- Matching + portfolio services -->
+  <bean id="matchingService" class="com.tradesense.trade.MatchingService">
+    <constructor-arg ref="orderDao"/>
+    <constructor-arg ref="tradeDao"/>
+    <constructor-arg ref="positionDao"/>
+    <constructor-arg ref="miscDao"/>
+    <constructor-arg ref="marketEngine"/>
+    <constructor-arg ref="userDao"/>
+    <constructor-arg ref="portfolioService"/>
+  </bean>
+
+  <!-- TA engine (stateless) -->
+  <bean id="technicalAnalysisService" class="com.tradesense.ta.TechnicalAnalysisService"/>
+
+  <!-- Seeder: bootstraps admin+demo user, stock universe, history -->
+  <bean id="databaseSeeder" class="com.tradesense.config.DatabaseSeeder"
+        init-method="seed" depends-on="dataSource">
+    <constructor-arg ref="stockDao"/>
+    <constructor-arg ref="userDao"/>
+    <constructor-arg ref="candleDao"/>
+    <constructor-arg ref="marketEngine"/>
+    <constructor-arg ref="jdbcTemplate"/>
+  </bean>
+
+  <!-- Scheduler jobs -->
+  <bean id="scheduledJobs" class="com.tradesense.trade.ScheduledJobs">
+    <constructor-arg ref="portfolioService"/>
+    <constructor-arg ref="userDao"/>
+    <constructor-arg ref="marketEngine"/>
+    <constructor-arg ref="miscDao"/>
+    <constructor-arg ref="orderDao"/>
+  </bean>
+
+</beans>

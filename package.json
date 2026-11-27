@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@nanonets/graft": "^0.18.0",
+    "tree-sitter-kotlin": "^0.3.8"
+  }
+}

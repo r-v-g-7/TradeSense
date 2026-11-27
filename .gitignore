@@ -1,0 +1,22 @@
+# Build artifacts & dependencies
+target/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets & environment
+.env
+.env.*
+
+# Embedded local database & temporary files
+*.mv.db
+*.lock.db
+*.trace.db
+.hermes-tmp.*
+docs/_build/
+docs/_preview/
+
+# Graft local cache
+/graft/

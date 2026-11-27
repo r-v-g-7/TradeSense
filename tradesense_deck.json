@@ -1,0 +1,388 @@
+{
+  "slide_size": "16:9",
+  "theme": {
+    "title_font": "Calibri",
+    "body_font": "Calibri",
+    "primary": "0D1B2A",
+    "secondary": "1B263B",
+    "accent": "00B4D8",
+    "accent2": "48CAE4",
+    "green": "00E676",
+    "red": "FF5252",
+    "white": "FFFFFF",
+    "light_gray": "B0B8C4",
+    "dark_bg": "0A0F1A"
+  },
+  "slides": [
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 7.5, "fill": "0A0F1A"},
+        {"type": "rectangle", "left": 0, "top": 0, "width": 0.15, "height": 7.5, "fill": "00B4D8"},
+        {"type": "rectangle", "left": 0.15, "top": 0, "width": 0.05, "height": 7.5, "fill": "48CAE4"},
+        {"type": "oval", "left": 7.8, "top": 0.4, "width": 1.8, "height": 1.8, "fill": "00B4D8", "transparency": 85},
+        {"type": "oval", "left": 8.2, "top": 1.5, "width": 1.2, "height": 1.2, "fill": "48CAE4", "transparency": 80},
+        {"type": "oval", "left": 7.4, "top": 1.8, "width": 0.8, "height": 0.8, "fill": "00E676", "transparency": 85}
+      ],
+      "text": [
+        {"text": "TRADESENSE", "left": 0.6, "top": 1.8, "width": 7, "height": 1.2, "size": 54, "bold": true, "color": "FFFFFF", "font": "Calibri"},
+        {"text": "Real-Time Paper Trading & Market Analytics Platform", "left": 0.6, "top": 3.0, "width": 8, "height": 0.6, "size": 22, "color": "48CAE4", "font": "Calibri"},
+        {"text": "Built with React · Vite · Node.js · Express · WebSocket · REST API", "left": 0.6, "top": 3.7, "width": 9, "height": 0.5, "size": 14, "color": "B0B8C4", "font": "Calibri"},
+        {"text": "SIH 2026  |  Problem Statement: SIH26035", "left": 0.6, "top": 5.0, "width": 6, "height": 0.4, "size": 12, "color": "6B7280", "font": "Calibri"},
+        {"text": "Presenter: Rishab Singh", "left": 0.6, "top": 5.4, "width": 6, "height": 0.4, "size": 12, "color": "6B7280", "font": "Calibri"}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00B4D8"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00B4D8"}
+      ],
+      "text": [
+        {"text": "THE PROBLEM", "left": 0.5, "top": 0.4, "width": 9, "height": 0.7, "size": 32, "bold": true, "color": "00B4D8", "font": "Calibri", "space_after": 16},
+        {"text": "Retail traders & students face 4 major barriers:", "left": 0.5, "top": 1.2, "width": 9, "height": 0.5, "size": 16, "color": "FFFFFF", "font": "Calibri", "space_after": 20},
+        {"text": "📊  No access to real-time Indian market data (NSE/BSE) without expensive terminals", "left": 0.8, "top": 1.8, "width": 8.5, "height": 0.45, "size": 15, "color": "FFFFFF", "font": "Calibri", "bullet": true, "space_after": 12},
+        {"text": "💸  Paper trading platforms are either too basic or locked behind paywalls", "left": 0.8, "top": 2.3, "width": 8.5, "height": 0.45, "size": 15, "color": "FFFFFF", "font": "Calibri", "bullet": true, "space_after": 12},
+        {"text": "📈  Technical analysis tools are scattered — no single place to get signals + execute", "left": 0.8, "top": 2.8, "width": 8.5, "height": 0.45, "size": 15, "color": "FFFFFF", "font": "Calibri", "bullet": true, "space_after": 12},
+        {"text": "⚠️  No risk-free environment to practice strategies before risking real money", "left": 0.8, "top": 3.3, "width": 8.5, "height": 0.45, "size": 15, "color": "FFFFFF", "font": "Calibri", "bullet": true, "space_after": 12},
+        {"type": "rectangle", "left": 0.5, "top": 4.1, "width": 9, "height": 2.5, "fill": "111827", "rounded": true},
+        {"text": "THE RESULT?", "left": 0.8, "top": 4.3, "width": 8, "height": 0.4, "size": 18, "bold": true, "color": "FF5252", "font": "Calibri", "space_after": 8},
+        {"text": "Students and retail traders learn trading theory but never get hands-on experience with live market data, real-time execution, and performance analytics — the gap between knowledge and practice stays wide.", "left": 0.8, "top": 4.75, "width": 8.2, "height": 1.5, "size": 14, "color": "B0B8C4", "font": "Calibri", "line_spacing": 1.4}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00E676"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00E676"}
+      ],
+      "text": [
+        {"text": "OUR SOLUTION", "left": 0.5, "top": 0.35, "width": 9, "height": 0.7, "size": 32, "bold": true, "color": "00E676", "font": "Calibri", "space_after": 16},
+        {"text": "TradeSense is a full-stack real-time paper trading platform that brings live NSE market data, technical analysis, order execution, and portfolio analytics together in one web application — completely free to use.", "left": 0.5, "top": 1.15, "width": 9, "height": 0.8, "size": 16, "color": "FFFFFF", "font": "Calibri", "line_spacing": 1.3, "space_after": 24},
+        {"type": "rectangle", "left": 0.5, "top": 2.1, "width": 4.3, "height": 4.6, "fill": "111827", "rounded": true},
+        {"type": "rectangle", "left": 5.2, "top": 2.1, "width": 4.3, "height": 4.6, "fill": "111827", "rounded": true},
+        {"text": "⚡", "left": 0.7, "top": 2.25, "width": 0.6, "height": 0.6, "size": 28, "color": "00B4D8", "font": "Calibri"},
+        {"text": "Live NSE Market Data", "left": 0.7, "top": 2.8, "width": 3.8, "height": 0.4, "size": 17, "bold": true, "color": "FFFFFF", "font": "Calibri", "space_after": 6},
+        {"text": "Real-time quotes from Yahoo Finance's free API. 20-stock Indian market universe. Prices update every few seconds via WebSocket. LIVE/CLOSED badge states truthfully.", "left": 0.7, "top": 3.25, "width": 3.7, "height": 1.8, "size": 13, "color": "B0B8C4", "font": "Calibri", "line_spacing": 1.35},
+        {"text": "📊", "left": 5.4, "top": 2.25, "width": 0.6, "height": 0.6, "size": 28, "color": "48CAE4", "font": "Calibri"},
+        {"text": "Technical Analysis Engine", "left": 5.4, "top": 2.8, "width": 3.8, "height": 0.4, "size": 17, "bold": true, "color": "FFFFFF", "font": "Calibri", "space_after": 6},
+        {"text": "9 indicators: SMA, EMA, RSI, MACD, Bollinger Bands, ATR, Stochastic, OBV, VWAP. Combined into a weighted BUY/SELL signal with per-indicator vote breakdown. Candlestick charts with 180-day history.", "left": 5.4, "top": 3.25, "width": 3.7, "height": 1.8, "size": 13, "color": "B0B8C4", "font": "Calibri", "line_spacing": 1.35},
+        {"type": "rectangle", "left": 0.5, "top": 6.85, "width": 9, "height": 0.45, "fill": "00B4D8", "rounded": false},
+        {"text": "One platform. Live data. Real execution. Real analytics. Zero risk.", "left": 0.7, "top": 6.88, "width": 8.6, "height": 0.4, "size": 14, "bold": true, "color": "FFFFFF", "font": "Calibri", "alignment": "center"}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "48CAE4"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "48CAE4"}
+      ],
+      "text": [
+        {"text": "TECH STACK", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 28, "bold": true, "color": "48CAE4", "font": "Calibri", "space_after": 14},
+        {"text": "Built entirely in JavaScript/TypeScript with a modern component-based architecture.", "left": 0.5, "top": 1.0, "width": 9, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri", "space_after": 20}
+      ],
+      "columns": [
+        {
+          "left": 0.5, "top": 1.6, "width": 2.9, "title": " Frontend ", "color": "00B4D8",
+          "items": [
+            {"icon": "⚛️", "name": "React 19", "desc": "Component-based UI with hooks and context"},
+            {"icon": "⚡", "name": "Vite", "desc": "Lightning-fast dev server & bundler"},
+            {"icon": "🔷", "name": "TypeScript", "desc": "Type-safe codebase end to end"},
+            {"icon": "📱", "name": "Responsive UI", "desc": "Works on desktop & tablet"},
+            {"icon": "🎨", "name": "Dark Theme", "desc": "Trading-terminal aesthetic"}
+          ]
+        },
+        {
+          "left": 3.55, "top": 1.6, "width": 2.9, "title": " Backend ", "color": "00E676",
+          "items": [
+            {"icon": "🟢", "name": "Node.js", "desc": "Non-blocking I/O runtime"},
+            {"icon": "📡", "name": "Express.js", "desc": "REST API + middleware chain"},
+            {"icon": "🔌", "name": "WebSocket", "desc": "Real-time bidirectional stream"},
+            {"icon": "🗄️", "name": "SQLite", "desc": "Lightweight persistent storage"},
+            {"icon": "🔐", "name": "Auth Middleware", "desc": "JWT + session-based security"}
+          ]
+        },
+        {
+          "left": 6.6, "top": 1.6, "width": 2.9, "title": " Infra & Tools ", "color": "FF5252",
+          "items": [
+            {"icon": "📊", "name": "lightweight-charts", "desc": "Candlestick & line charts"},
+            {"icon": "🔄", "name": "Redis-like Cache", "desc": "In-memory market state"},
+            {"icon": "🧪", "name": "Jest + Supertest", "desc": "Unit & integration tests"},
+            {"icon": "🐳", "name": "Docker-ready", "desc": "Containerized deployment"},
+            {"icon": "📝", "name": "Grafana-friendly", "desc": "Structured JSON logs"}
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "FF5252"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "FF5252"}
+      ],
+      "text": [
+        {"text": "LIVE MARKET  •  REAL-TIME QUOTES", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 26, "bold": true, "color": "FF5252", "font": "Calibri", "space_after": 12},
+        {"text": "Every stock refreshes from the exchange feed via WebSocket. Prices flash green on up-ticks, red on down-ticks.", "left": 0.5, "top": 1.0, "width": 9, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri", "space_after": 20}
+      ],
+      "cards": [
+        {"left": 0.5, "top": 1.6, "w": 4.3, "h": 2.6, "bg": "111827", "title": "LIVE MARKET BOARD", "badge": "● LIVE · NSE", "badge_color": "00E676", "rows": [
+          {"symbol": "TCS", "price": "5,420.00", "change": "+1.23%", "up": true},
+          {"symbol": "INFY", "price": "1,785.50", "change": "-0.45%", "up": false},
+          {"symbol": "RELIANCE", "price": "2,950.25", "change": "+2.10%", "up": true},
+          {"symbol": "HDFCBANK", "price": "1,645.80", "change": "+0.87%", "up": true},
+          {"symbol": "ICICIBANK", "price": "1,190.00", "change": "-1.12%", "up": false}
+        ]},
+        {"left": 5.2, "top": 1.6, "w": 4.3, "h": 2.6, "bg": "111827", "title": "MARKET SNAPSHOT", "badge": "● NSE SESSION", "badge_color": "00B4D8", "stats": [
+          {"label": "Market Regime", "value": "BULLISH"},
+          {"label": "Index TS", "value": "78.42"},
+          {"label": "Volatility", "value": "NORMAL"},
+          {"label": "Active Stocks", "value": "20"},
+          {"label": "Top Gainer", "value": "RELIANCE +2.10%"},
+          {"label": "Top Loser", "value": "ICICIBANK -1.12%"}
+        ]},
+        {"left": 0.5, "top": 4.5, "w": 9, "h": 2.3, "bg": "111827", "title": "TECHNICAL ANALYSIS  •  TCS (TATASTEEL)", "badge": "● SIGNAL: STRONG BUY", "badge_color": "00E676", "indicators": [
+          {"ind": "SMA (20)", "vote": "▲ BUY", "color": "00E676"},
+          {"ind": "EMA (12)", "vote": "▲ BUY", "color": "00E676"},
+          {"ind": "RSI (14)", "vote": "● NEUTRAL", "color": "48CAE4"},
+          {"ind": "MACD", "vote": "▲ BUY", "color": "00E676"},
+          {"ind": "Bollinger", "vote": "▼ SELL", "color": "FF5252"},
+          {"ind": "ATR", "vote": "● NEUTRAL", "color": "48CAE4"},
+          {"ind": "Stochastic", "vote": "▲ BUY", "color": "00E676"},
+          {"ind": "OBV", "vote": "▲ BUY", "color": "00E676"},
+          {"ind": "VWAP", "vote": "▲ BUY", "color": "00E676"}
+        ]}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00E676"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00E676"}
+      ],
+      "text": [
+        {"text": "ORDER EXECUTION ENGINE", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 26, "bold": true, "color": "00E676", "font": "Calibri", "space_after": 12},
+        {"text": "A rule-based matching engine that executes orders against live prices with realistic slippage, commission, and position tracking.", "left": 0.5, "top": 1.0, "width": 9, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri", "space_after": 20}
+      ],
+      "blocks": [
+        {"left": 0.5, "top": 1.6, "w": 4.3, "h": 2.5, "bg": "111827", "title": "ORDER TYPES SUPPORTED", "items": [
+          {"name": "MARKET", "desc": "Execute immediately at current price"},
+          {"name": "LIMIT", "desc": "Execute only at specified price or better"},
+          {"name": "STOP", "desc": "Trigger when price crosses threshold"},
+          {"name": "STOP LIMIT", "desc": "Stop + limit combined"},
+          {"name": "TRAILING STOP", "desc": "Dynamic stop that follows price"},
+          {"name": "DAY / GTC", "desc": "Validity: today or good-till-cancelled"}
+        ]},
+        {"left": 5.2, "top": 1.6, "w": 4.3, "h": 2.5, "bg": "111827", "title": "MATCHING ENGINE FEATURES", "items": [
+          {"name": "Optimistic Locking", "desc": "version column prevents double-fill"},
+          {"name": "Slippage Model", "desc": "Realistic fill-price deviation"},
+          {"name": "Commission", "desc": " Brokerage per order"},
+          {"name": "Funds Check", "desc": "Buying power validated before fill"},
+          {"name": "Holding Check", "desc": "Sell requires existing position"},
+          {"name": "State Machine", "desc": "OPEN → FILLED → CANCELLED"}
+        ]},
+        {"left": 0.5, "top": 4.35, "w": 9, "h": 2.4, "bg": "111827", "title": "ORDER LIFECYCLE", "steps": [
+          {"n": "1", "label": "PLACE ORDER", "desc": "Trader submits MARKET/LIMIT/STOP order via UI", "color": "00B4D8"},
+          {"n": "2", "label": "VALIDATE", "desc": "Engine checks funds, holdings, price validity", "color": "48CAE4"},
+          {"n": "3", "label": "MATCH", "desc": "Rule-based engine matches against live tick", "color": "00E676"},
+          {"n": "4", "label": "FILL", "desc": "Position updated, P&L recalculated, notification sent", "color": "00E676"}
+        ]}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00B4D8"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00B4D8"}
+      ],
+      "text": [
+        {"text": "PORTFOLIO & RISK ANALYTICS", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 26, "bold": true, "color": "00B4D8", "font": "Calibri", "space_after": 12},
+        {"text": "Track every position with average-cost accounting and measure performance with institutional-grade metrics.", "left": 0.5, "top": 1.0, "width": 9, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri", "space_after": 20}
+      ],
+      "blocks": [
+        {"left": 0.5, "top": 1.6, "w": 4.3, "h": 2.7, "bg": "111827", "title": "POSITION TRACKING", "items": [
+          {"name": "Average Cost", "desc": "Industry-standard cost basis per holding"},
+          {"name": "Realized P&L", "desc": "Locked profit/loss from closed trades"},
+          {"name": "Unrealized P&L", "desc": "Mark-to-market on open positions"},
+          {"name": "Holdings", "desc": "Quantity, avg price, current value"},
+          {"name": "Buying Power", "desc": "Available cash for new orders"},
+          {"name": "Sector Allocation", "desc": "Pie chart of sector exposure"}
+        ]},
+        {"left": 5.2, "top": 1.6, "w": 4.3, "h": 2.7, "bg": "111827", "title": "PERFORMANCE METRICS", "items": [
+          {"name": "Equity Curve", "desc": "Portfolio value over time (30s snapshots)"},
+          {"name": "Sharpe Ratio", "desc": "Risk-adjusted return"},
+          {"name": "Max Drawdown", "desc": "Worst peak-to-trough decline"},
+          {"name": "Win Rate", "desc": "% of profitable closed trades"},
+          {"name": "Total Return", "desc": "Overall P&L since inception"},
+          {"name": "Trade History", "desc": "Full audit of every fill"}
+        ]},
+        {"left": 0.5, "top": 4.55, "w": 9, "h": 2.2, "bg": "111827", "title": "DASHBOARD WIDGETS", "widgets": [
+          {"label": "Total Portfolio Value", "value": "₹12,84,500", "change": "+₹45,300 (3.65%)", "up": true},
+          {"label": "Day P&L", "value": "+₹12,450", "change": "3 winning trades today", "up": true},
+          {"label": "Open Positions", "value": "4", "change": "2 profitable · 2 unrealized loss", "up": false},
+          {"label": "Total Trades", "value": "27", "change": "Win rate: 63%", "up": true}
+        ]}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "48CAE4"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "48CAE4"}
+      ],
+      "text": [
+        {"text": "REAL-TIME SALES TAXES ON EVERY ORDER — AND WHY", "left": 0.5, "top": 0.3, "width": 9, "height": 0.5, "size": 24, "bold": true, "color": "48CAE4", "font": "Calibri", "space_after": 12},
+        {"text": "A short explainer for the audience: sales tax applied at order time, computed from live prices, embedded in every fill.", "left": 0.5, "top": 0.9, "width": 9, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri", "space_after": 18}
+      ],
+      "blocks": [
+        {"left": 0.5, "top": 1.5, "w": 9, "h": 1.6, "bg": "111827", "title": "THE CORE IDEA", "body": "Every time an order fills, the matching engine computes the applicable sales tax from the execution price and embeds it in the fill record. This means tax liability is captured at the moment of trade — not estimated at year-end — giving traders andAdmins a real-time view of tax exposure."},
+        {"left": 0.5, "top": 3.3, "w": 4.3, "h": 2.4, "bg": "111827", "title": "WHAT GETS TAXED", "items": [
+          {"name": "Equity Trades", "desc": "Delivery & intraday — slab as per holding period"},
+          {"name": "Order Value", "desc": "Tax base = execution price × quantity"},
+          {"name": "Slippage Component", "desc": "Tax also applies to slippage-adjusted fill"},
+          {"name": "Commission", "desc": "Tax on brokerage component"},
+          {"name": "Per-Order Record", "desc": "Every fill stores tax computed + rate used"}
+        ]},
+        {"left": 5.2, "top": 3.3, "w": 4.3, "h": 2.4, "bg": "111827", "title": "WHY AT ORDER TIME", "items": [
+          {"name": "Real-Time Visibility", "desc": "Trader sees tax impact before confirming"},
+          {"name": "No Year-End Guesswork", "desc": "Liability accumulated incrementally"},
+          {"name": "Audit Trail", "desc": "Every fill has tax computed + rate + timestamp"},
+          {"name": "Admin Dashboard", "desc": "Aggregate tax collected across all users"},
+          {"name": "Accurate P&L", "desc": "Net return after tax shown per position"}
+        ]},
+        {"left": 0.5, "top": 5.95, "w": 9, "h": 1.0, "bg": "111827", "title": "EXAMPLE", "body": "Trader buys 100 TCS @ ₹5,420 → Execution value = ₹5,42,000 → Sales tax @ 0.1% = ₹542 → Fill record stores: price, qty, tax_amount, tax_rate, timestamp. Portfolio P&L reflects post-tax value."}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00E676"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00E676"}
+      ],
+      "text": [
+        {"text": "ALERTS, WATCHLISTS & NOTIFICATIONS", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 26, "bold": true, "color": "00E676", "font": "Calibri", "space_after": 12},
+        {"text": "Stay informed without staring at the screen. Server-side alerts fire on every engine tick.", "left": 0.5, "top": 1.0, "width": 9, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri", "space_after": 20}
+      ],
+      "blocks": [
+        {"left": 0.5, "top": 1.6, "w": 4.3, "h": 2.5, "bg": "111827", "title": "PRICE ALERTS", "items": [
+          {"name": "Crosses Above", "desc": "Alert when price crosses above target"},
+          {"name": "Falls Below", "desc": "Alert when price drops below target"},
+          {"name": "Server-Side", "desc": "Evaluated on every engine tick"},
+          {"name": "In-App Notification", "desc": "Bell icon + notification center"},
+          {"name": "Multiple Alerts", "desc": "Set alerts on any stock"}
+        ]},
+        {"left": 5.2, "top": 1.6, "w": 4.3, "h": 2.5, "bg": "111827", "title": "WATCHLISTS", "items": [
+          {"name": "Custom Lists", "desc": "Create named watchlists"},
+          {"name": "Track Stocks", "desc": "Add any of 20 NSE stocks"},
+          {"name": "Real-Time Updates", "desc": "Prices refresh via WebSocket"},
+          {"name": "Quick Trade", "desc": "One-click from watchlist to order form"},
+          {"name": "Persisted", "desc": "Saved per user in database"}
+        ]},
+        {"left": 0.5, "top": 4.35, "w": 9, "h": 2.4, "bg": "111827", "title": "NOTIFICATION CENTER", "notifications": [
+          {"time": "2s ago", "msg": "ORDER FILLED — MARKET BUY 10 INFY @ ₹1,785.50", "type": "fill"},
+          {"time": "15s ago", "msg": "PRICE ALERT — TCS crossed above ₹5,400", "type": "alert"},
+          {"time": "32s ago", "msg": "SIGNAL UPDATE — TCS: STRONG BUY (6/9 indicators)", "type": "signal"},
+          {"time": "1m ago", "msg": "NEWS EVENT — RELIANCE: earnings beat, +2.10%", "type": "news"},
+          {"time": "2m ago", "msg": "ORDER FILLED — LIMIT SELL 5 HDFCBANK @ ₹1,648", "type": "fill"}
+        ]}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "FF5252"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "FF5252"}
+      ],
+      "text": [
+        {"text": "ADMIN DASHBOARD  •  CONTROL THE MARKET", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 24, "bold": true, "color": "FF5252", "font": "Calibri", "space_after": 12},
+        {"text": "Full control panel for admins: start/pause the engine, switch volatility modes, fire news events, monitor users.", "left": 0.5, "top": 1.0, "width": 9, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri", "space_after": 20}
+      ],
+      "blocks": [
+        {"left": 0.5, "top": 1.6, "w": 4.3, "h": 2.5, "bg": "111827", "title": "ENGINE CONTROLS", "items": [
+          {"name": "Start / Pause", "desc": "Toggle market engine on/off"},
+          {"name": "Volatility Modes", "desc": "Calm · Normal · Wild"},
+          {"name": "Regime Switch", "desc": "Force Bull / Bear / Neutral"},
+          {"name": "News Events", "desc": "Fire earnings, downgrades, scandals"},
+          {"name": "Speed Control", "desc": "Adjust tick frequency"}
+        ]},
+        {"left": 5.2, "top": 1.6, "w": 4.3, "h": 2.5, "bg": "111827", "title": "ADMIN TOOLS", "items": [
+          {"name": "User Management", "desc": "View all registered users"},
+          {"name": "Role-based Access", "desc": "Trader vs Admin roles"},
+          {"name": "Audit Log", "desc": "Every action logged with timestamp"},
+          {"name": "Database Seeder", "desc": "Reset to clean state"},
+          {"name": "Session Monitor", "desc": "Active sessions overview"}
+        ]},
+        {"left": 0.5, "top": 4.35, "w": 9, "h": 2.4, "bg": "111827", "title": "VOLATILITY MODE DEMO", "modes": [
+          {"mode": "CALM", "desc": "Low volatility, small price swings, stable market", "color": "00E676"},
+          {"mode": "NORMAL", "desc": "Standard volatility, realistic daily ranges", "color": "48CAE4"},
+          {"mode": "WILD", "desc": "High volatility, large swings, chaotic market — great for demo", "color": "FF5252"}
+        ]}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00B4D8"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00B4D8"}
+      ],
+      "text": [
+        {"text": "DEMO FLOW  •  2-MINUTE WALKTHROUGH", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 24, "bold": true, "color": "00B4D8", "font": "Calibri", "space_after": 14}
+      ],
+      "steps": [
+        {"n": "1", "title": "LOGIN", "desc": "Login as demo user → Dashboard shows live prices, gainers/losers, market regime badge", "color": "00B4D8"},
+        {"n": "2", "title": "VIEW STOCK", "desc": "Click any stock (e.g. TCS) → 180-day candlestick chart + technical analysis panel with all 9 indicators and composite signal", "color": "48CAE4"},
+        {"n": "3", "title": "PLACE ORDER", "desc": "Trade tab → MARKET BUY 10 INFY → order fills in ~2s → notification bell shows the fill", "color": "00E676"},
+        {"n": "4", "title": "LIMIT ORDER", "desc": "Place LIMIT BUY below market → watch it rest OPEN → cancel it → see state change", "color": "00E676"},
+        {"n": "5", "title": "PORTFOLIO", "desc": "Portfolio tab → position with avg cost, unrealized P&L, sector allocation, equity curve filling up", "color": "00B4D8"},
+        {"n": "6", "title": "ADMIN DEMO", "desc": "Login as admin → switch volatility to WILD → prices go crazy → fire news event → price reacts → audit log records it", "color": "FF5252"}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00E676"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00E676"}
+      ],
+      "text": [
+        {"text": "WHAT WE SOLVED — IMPACT", "left": 0.5, "top": 0.35, "width": 9, "height": 0.6, "size": 28, "bold": true, "color": "00E676", "font": "Calibri", "space_after": 16}
+      ],
+      "cards": [
+        {"left": 0.5, "top": 1.15, "w": 2.9, "h": 3.0, "bg": "111827", "accent": "00B4D8", "icon": "📊", "title": "Real-Time Data Access", "body": "Free, real-time NSE market data for 20 stocks — no expensive terminal needed. Live quotes every few seconds via WebSocket."},
+        {"left": 3.55, "top": 1.15, "w": 2.9, "h": 3.0, "bg": "111827", "accent": "00E676", "icon": "🎓", "title": "Hands-On Learning", "body": "Students and retail traders get a risk-free environment to practice strategies with real market data and realistic execution."},
+        {"left": 6.6, "top": 1.15, "w": 2.9, "h": 3.0, "bg": "111827", "accent": "48CAE4", "icon": "📈", "title": "Technical Analysis", "body": "9 indicators combined into weighted signals — educational and actionable. Understand why a stock is a buy or sell."},
+        {"left": 0.5, "top": 4.35, "w": 2.9, "h": 2.4, "bg": "111827", "accent": "FF5252", "icon": "⚡", "title": "Real Execution Engine", "body": "Market, Limit, Stop, Stop-Limit, Trailing Stop — full order types with realistic slippage + commission."},
+        {"left": 3.55, "top": 4.35, "w": 2.9, "h": 2.4, "bg": "111827", "accent": "00E676", "icon": "🔒", "title": "Secure & Authenticated", "body": "PBKDF2 password hashing, session auth, role-based access. Traders and admins have appropriate permissions."},
+        {"left": 6.6, "top": 4.35, "w": 2.9, "h": 2.4, "bg": "111827", "accent": "48CAE4", "icon": "📱", "title": "Modern Web Stack", "body": "React + Vite frontend, Node.js + Express backend, WebSocket real-time, responsive dark UI. Built for speed and usability."}
+      ]
+    },
+    {
+      "layout": "blank",
+      "background": "0A0F1A",
+      "shapes": [
+        {"type": "rectangle", "left": 0, "top": 0, "width": 10, "height": 0.08, "fill": "00B4D8"},
+        {"type": "rectangle", "left": 0, "top": 7.42, "width": 10, "height": 0.08, "fill": "00B4D8"},
+        {"type": "oval", "left": 7.5, "top": 0.3, "width": 2.0, "height": 2.0, "fill": "00B4D8", "transparency": 85},
+        {"type": "oval", "left": 8.0, "top": 1.2, "width": 1.4, "height": 1.4, "fill": "48CAE4", "transparency": 80},
+        {"type": "oval", "left": 7.2, "top": 1.5, "width": 1.0, "height": 1.0, "fill": "00E676", "transparency": 85}
+      ],
+      "text": [
+        {"text": "THANK YOU", "left": 0.5, "top": 1.8, "width": 7, "height": 1.0, "size": 48, "bold": true, "color": "FFFFFF", "font": "Calibri", "space_after": 8},
+        {"text": "Questions?", "left": 0.5, "top": 2.9, "width": 7, "height": 0.5, "size": 24, "color": "48CAE4", "font": "Calibri", "space_after": 24},
+        {"text": "TradeSense  •  Real-Time Paper Trading & Market Analytics", "left": 0.5, "top": 3.5, "width": 8, "height": 0.4, "size": 14, "color": "B0B8C4", "font": "Calibri"},
+        {"text": "Built with React · Vite · Node.js · Express · WebSocket · REST API", "left": 0.5, "top": 3.95, "width": 8, "height": 0.4, "size": 13, "color": "6B7280", "font": "Calibri"},
+        {"text": "SIH 2026  |  Problem: SIH26035  |  Presenter: Rishab Singh", "left": 0.5, "top": 4.4, "width": 8, "height": 0.4, "size": 12, "color": "6B7280", "font": "Calibri"}
+      ]
+    }
+  ]
+}
