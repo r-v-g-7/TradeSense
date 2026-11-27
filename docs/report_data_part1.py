@@ -12,9 +12,10 @@ METADATA = {
     "branch": "COMPUTER SCIENCE & ENGINEERING",
     "branch_title": "Computer Science & Engineering",
     "students": [
-        ("Riddhi Vinayak Garg", "2401330100XXX"),
+        ("Riddhi Vinayak Garg", "2401330100276"),
+        ("Prateek Singh Pal", "2401330100253"),
     ],
-    "supervisor": "Dr. Surya Prakash Sharma",
+    "supervisor": "Ibrar Ahmed",
     "supervisor_designation": "Assistant Professor",
     "hod": "Dr. Tripti Sharma",
     "institute": "NOIDA INSTITUTE OF ENGINEERING AND TECHNOLOGY",
