@@ -71,14 +71,14 @@ REPORT_CSS = """
 body {
   font-family: "Times New Roman", Times, Georgia, serif;
   font-size: 12pt;
-  line-height: 1.38;
+  line-height: 15pt;
   color: #000000;
   margin: 0;
   padding: 0;
 }
 .page-break { page-break-before: always; break-before: page; }
 
-/* Cover Page */
+/* Cover Page (exact NIET reference font sizes & vertical geometry) */
 .cover {
   text-align: center;
   display: flex;
@@ -86,30 +86,30 @@ body {
   justify-content: space-between;
   min-height: 690pt;
 }
-.cover-title { font-size: 17pt; font-weight: 700; line-height: 1.35; margin: 0 0 18pt; text-transform: uppercase; }
-.cover-italic { font-size: 14pt; font-weight: 700; font-style: italic; line-height: 1.45; margin: 0 0 10pt; }
-.cover-in { font-size: 14pt; font-weight: 700; margin: 4pt 0 10pt; }
-.cover-course { font-size: 13pt; font-weight: 700; line-height: 1.35; margin: 0 0 10pt; }
-.cover-sem { font-size: 13pt; font-weight: 700; margin: 0 0 10pt; }
-.cover-branch { font-size: 15.5pt; font-weight: 700; margin: 0 0 14pt; }
-.cover-by { font-size: 13pt; font-weight: 700; margin: 6pt 0 6pt; }
-.cover-student { font-size: 13pt; margin: 3pt 0; }
+.cover-title { font-size: 17pt; font-weight: 700; line-height: 20pt; margin: 0 0 18pt; text-transform: uppercase; }
+.cover-italic { font-size: 14pt; font-weight: 700; font-style: italic; line-height: 23pt; margin: 0 0 4pt; }
+.cover-in { font-size: 14pt; font-weight: 700; margin: 2pt 0 6pt; }
+.cover-course { font-size: 14pt; font-weight: 700; line-height: 18pt; margin: 0 0 8pt; }
+.cover-sem { font-size: 14pt; font-weight: 700; margin: 0 0 6pt; }
+.cover-branch { font-size: 16pt; font-weight: 700; margin: 0 0 14pt; }
+.cover-by { font-size: 14pt; font-weight: 700; margin: 4pt 0 6pt; }
+.cover-student { font-size: 12pt; margin: 3pt 0; }
 .cover-sup-lbl { font-size: 12pt; font-style: italic; margin: 14pt 0 4pt; }
-.cover-sup-name { font-size: 13pt; font-weight: 700; margin: 0 0 3pt; }
-.cover-sup-desig { font-size: 12pt; font-weight: 700; margin: 0 0 12pt; }
-.cover-logo { margin: 8pt auto 14pt; }
-.cover-logo img { width: 175pt; height: auto; display: block; margin: 0 auto; }
-.cover-dept { font-size: 12pt; font-weight: 700; line-height: 1.45; margin: 0; }
-.cover-inst { font-size: 13pt; font-weight: 700; line-height: 1.45; margin: 4pt 0 0; }
-.cover-date { font-size: 13pt; font-weight: 700; margin-top: 14pt; }
+.cover-sup-name { font-size: 14pt; font-weight: 700; margin: 0 0 3pt; }
+.cover-sup-desig { font-size: 12pt; font-weight: 700; margin: 0 0 10pt; }
+.cover-logo { margin: 8pt auto 12pt; }
+.cover-logo img { width: 166pt; height: auto; display: block; margin: 0 auto; }
+.cover-dept { font-size: 12pt; font-weight: 700; line-height: 20pt; margin: 0; }
+.cover-inst { font-size: 14pt; font-weight: 700; line-height: 17.5pt; margin: 4pt 0 0; }
+.cover-date { font-size: 14pt; font-weight: 700; margin-top: 14pt; }
 
 /* Headings */
 h1.front-title, h1.chap-title {
   font-size: 16pt;
   font-weight: 700;
   text-align: center;
-  line-height: 1.32;
-  margin: 0 0 16pt;
+  line-height: 21pt;
+  margin: 0 0 15pt;
   text-transform: uppercase;
   page-break-after: avoid;
   break-after: avoid;
@@ -118,7 +118,8 @@ h2.sec-title {
   font-size: 14pt;
   font-weight: 700;
   text-align: left;
-  margin: 14pt 0 6pt;
+  line-height: 17pt;
+  margin: 11pt 0 5pt;
   page-break-after: avoid;
   break-after: avoid;
 }
@@ -126,110 +127,120 @@ h3.sub-title {
   font-size: 12pt;
   font-weight: 700;
   text-align: left;
-  margin: 10pt 0 3pt;
+  line-height: 15pt;
+  margin: 8pt 0 2.5pt;
   page-break-after: avoid;
   break-after: avoid;
 }
 
 /* Paragraphs & Lists */
 p {
-  margin: 0 0 8pt;
+  margin: 0 0 6pt;
   text-align: justify;
 }
 ul, ol {
-  margin: 4pt 0 9pt 18pt;
+  margin: 3pt 0 7pt 18pt;
   padding-left: 8pt;
 }
 li {
-  margin-bottom: 4pt;
+  margin-bottom: 3pt;
   text-align: justify;
 }
 code {
   font-family: "Courier New", Courier, monospace;
-  font-size: 10.2pt;
+  font-size: 10.5pt;
 }
 
 /* Signature blocks on Certificate / Declaration */
-.sig-block { margin-top: 28pt; text-align: left; }
-.sig-line { margin-top: 24pt; margin-bottom: 2pt; }
+.sig-block { margin-top: 26pt; text-align: left; }
+.sig-line { margin-top: 22pt; margin-bottom: 2pt; }
 .sig-sub { font-style: italic; margin-bottom: 14pt; }
 
-/* TOC / LOF / LOT dotted leaders */
+/* TOC / LOF / LOT dotted leaders (exact REF row pitch) */
 .toc-header {
   display: flex; justify-content: space-between;
-  font-weight: 700; font-size: 12pt; margin-bottom: 8pt;
+  font-weight: 700; font-size: 12pt; margin-bottom: 6pt;
 }
 .toc-row {
-  display: flex; align-items: baseline; margin-bottom: 3.5pt;
-  font-size: 11.5pt; line-height: 1.3;
+  display: flex; align-items: baseline; margin-bottom: 2.2pt;
+  font-size: 12pt; line-height: 14.5pt;
 }
-.toc-row.chap { font-weight: 700; font-size: 11.8pt; margin-top: 6pt; }
-.toc-row.sub { padding-left: 20pt; font-size: 11.2pt; }
-.toc-label { flex-shrink: 0; max-width: 87%; }
+.toc-row.chap { font-weight: 700; font-size: 12pt; line-height: 14.5pt; margin-top: 4.5pt; margin-bottom: 1.4pt; }
+.toc-row.sub { padding-left: 18pt; font-size: 11.5pt; line-height: 13.3pt; margin-bottom: 0.7pt; }
+.toc-row.list-item { font-size: 11.5pt; line-height: 14.2pt; margin-bottom: 3.4pt; }
+.toc-label { flex-shrink: 0; max-width: 89%; }
 .toc-dots {
   flex: 1;
-  border-bottom: 1pt dotted #000;
-  margin: 0 4pt;
-  min-width: 14pt;
-  transform: translateY(-2pt);
+  border-bottom: 1.1pt dotted #000;
+  margin: 0 3.5pt;
+  min-width: 12pt;
+  transform: translateY(-2.5pt);
 }
-.toc-pg { flex-shrink: 0; text-align: right; min-width: 22pt; }
+.toc-pg { flex-shrink: 0; text-align: right; min-width: 20pt; }
 
 /* Tables (exact SmartPark palette #D9DEE8 / #F4F6FA / #BFBFBF) */
-.tbl-wrap { margin: 8pt 0 12pt; }
+.tbl-wrap { margin: 6pt 0 9pt; }
+.tbl-wrap.keep-together { break-inside: avoid; page-break-inside: avoid; }
 .caption {
   font-size: 11pt;
+  line-height: 13.5pt;
   text-align: center;
-  margin: 4pt 0 6pt;
+  margin: 3pt 0 4.5pt;
   page-break-after: avoid;
   break-after: avoid;
 }
 .fig-caption {
   font-size: 11pt;
+  line-height: 13.5pt;
   text-align: center;
-  margin: 5pt 0 11pt;
+  margin: 4pt 0 8pt;
   page-break-before: avoid;
   break-before: avoid;
 }
 table.rep-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 0 auto 4pt;
+  margin: 0 auto 3pt;
   table-layout: fixed;
   word-wrap: break-word;
+  line-height: 1.24;
 }
 table.rep-table thead { display: table-header-group; }
 table.rep-table tr { break-inside: avoid; page-break-inside: avoid; }
 table.rep-table th {
   background-color: #d9dee8;
   border: 0.6pt solid #bfbfbf;
-  padding: 5pt 5.5pt;
+  padding: 4pt 4.5pt;
   text-align: center;
   font-weight: 700;
   vertical-align: middle;
 }
 table.rep-table td {
   border: 0.6pt solid #bfbfbf;
-  padding: 4.5pt 5.5pt;
+  padding: 3.8pt 4.8pt;
   text-align: left;
   vertical-align: top;
 }
 table.rep-table tbody tr:nth-child(even) td {
   background-color: #f4f6fa;
 }
+table.abbr-table th, table.abbr-table td {
+  padding: 3.4pt 6pt;
+  line-height: 1.2;
+}
 
 /* Code Blocks (exact SmartPark #F3F4F7 Courier 8pt) */
 .code-wrap {
-  margin: 8pt 0 11pt;
+  margin: 6pt 0 9pt;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 pre.code-box {
   background-color: #f3f4f7;
   font-family: "Courier New", Courier, monospace;
-  font-size: 7.9pt;
-  line-height: 1.32;
-  padding: 7pt 9pt;
+  font-size: 8.0pt;
+  line-height: 1.28;
+  padding: 6.5pt 8.5pt;
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
@@ -239,10 +250,10 @@ pre.code-box {
 /* Callout / Note Boxes (exact SmartPark #FFF8E6 cream box) */
 .note-box {
   background-color: #fff8e6;
-  padding: 7pt 10pt;
-  margin: 9pt 0 11pt;
+  padding: 6.5pt 9.5pt;
+  margin: 7pt 0 9pt;
   font-size: 11pt;
-  line-height: 1.35;
+  line-height: 14pt;
   text-align: justify;
   break-inside: avoid;
   page-break-inside: avoid;
@@ -251,49 +262,72 @@ pre.code-box {
 /* Figures */
 .fig-wrap {
   text-align: center;
-  margin: 8pt 0 12pt;
+  margin: 6pt 0 8pt;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 .fig-wrap img {
   max-width: 100%;
-  max-height: 495pt;
+  max-height: 490pt;
   object-fit: contain;
   display: block;
   margin: 0 auto;
 }
 .fig-wrap img.screenshot {
   border: 0.6pt solid #c8cdd6;
+  max-height: 222pt;
+  width: auto !important;
+  max-width: 86%;
+}
+.fig-wrap img.screenshot-mobile {
+  border: none;
+  max-height: 255pt;
+  width: auto !important;
+  max-width: 95%;
 }
 
-/* References */
+/* References (exact REF 12pt look on 1 full page) */
 .ref-item {
   padding-left: 24pt;
   text-indent: -24pt;
-  margin-bottom: 4pt;
-  font-size: 10.8pt;
-  line-height: 1.28;
+  margin-bottom: 3.8pt;
+  font-size: 11.4pt;
+  line-height: 13.8pt;
   text-align: justify;
 }
 .abstract-body p {
-  font-size: 11.5pt;
-  line-height: 1.32;
-  margin-bottom: 7pt;
+  font-size: 12pt;
+  line-height: 15pt;
+  margin-bottom: 6pt;
 }
+.compact-chap h1.chap-title { margin-bottom: 10pt; }
+.compact-chap h2.sec-title { margin: 8pt 0 3.5pt; }
+.compact-chap p { margin-bottom: 4pt; line-height: 14pt; }
+.compact-chap ol { margin: 2pt 0 5pt 18pt; }
+.compact-chap li { margin-bottom: 1.5pt; line-height: 13.8pt; }
 """
 
 
 def build_body_html():
     parts = []
     first_chapter = True
+    in_compact = False
     for blk in ALL_BLOCKS:
         kind = blk[0]
         if kind == "h1":
+            if in_compact:
+                parts.append("</div>")
+                in_compact = False
             _, chap_num, chap_name = blk
             cls = "" if first_chapter else " page-break"
             first_chapter = False
-            parts.append(f'<div class="chap-marker{cls}" data-anchor="{html_mod.escape(chap_num)}">'
-                         f'<h1 class="chap-title">{html_mod.escape(chap_num)}<br>{html_mod.escape(chap_name)}</h1></div>')
+            if chap_num == "CHAPTER 13":
+                parts.append(f'<div class="compact-chap{cls}" data-anchor="{html_mod.escape(chap_num)}">'
+                             f'<h1 class="chap-title">{html_mod.escape(chap_num)}<br>{html_mod.escape(chap_name)}</h1>')
+                in_compact = True
+            else:
+                parts.append(f'<div class="chap-marker{cls}" data-anchor="{html_mod.escape(chap_num)}">'
+                             f'<h1 class="chap-title">{html_mod.escape(chap_num)}<br>{html_mod.escape(chap_name)}</h1></div>')
         elif kind == "h2":
             parts.append(f'<h2 class="sec-title">{html_mod.escape(blk[1])}</h2>')
         elif kind == "h3":
@@ -306,6 +340,8 @@ def build_body_html():
         elif kind == "ol":
             items = "".join(f"<li>{it}</li>" for it in blk[1])
             parts.append(f"<ol>{items}</ol>")
+        elif kind == "pagebreak":
+            parts.append('<div class="page-break"></div>')
         elif kind == "table":
             _, tid, cap, headers, rows, widths, fpt = blk
             colgroup = "".join(f'<col style="width:{w}%;">' for w in widths)
@@ -314,8 +350,9 @@ def build_body_html():
             for r in rows:
                 tds = "".join(f"<td>{html_mod.escape(str(c))}</td>" for c in r)
                 trs.append(f"<tr>{tds}</tr>")
+            keep_cls = " keep-together" if len(rows) <= 10 else ""
             parts.append(
-                f'<div class="tbl-wrap">'
+                f'<div class="tbl-wrap{keep_cls}">'
                 f'<div class="caption"><b>{html_mod.escape(tid)}:</b> {html_mod.escape(cap)}</div>'
                 f'<table class="rep-table" style="font-size:{fpt}pt;"><colgroup>{colgroup}</colgroup>'
                 f'<thead><tr>{ths}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
@@ -323,8 +360,9 @@ def build_body_html():
         elif kind == "fig":
             _, fid, cap, rel_path, wpct = blk
             uri = img_data_uri(rel_path)
+            is_mobile = "mobile_responsive" in rel_path
             is_shot = "screenshots" in rel_path
-            cls = ' class="screenshot"' if is_shot else ""
+            cls = ' class="screenshot-mobile"' if is_mobile else (' class="screenshot"' if is_shot else "")
             parts.append(
                 f'<div class="fig-wrap">'
                 f'<img src="{uri}"{cls} style="width:{wpct}%;"/>'
@@ -344,6 +382,8 @@ def build_body_html():
             parts.append(f'<div class="note-box"><b>{lead}</b> {body}</div>')
 
     # References chapter
+    if in_compact:
+        parts.append("</div>")
     parts.append('<div class="page-break"><h1 class="chap-title">REFERENCES</h1></div>')
     for ref in REFERENCES:
         parts.append(f'<div class="ref-item">{html_mod.escape(ref)}</div>')
@@ -474,7 +514,7 @@ def build_prelim_html(toc_entries, lof_entries, lot_entries, prelim_pages):
 
     # List of Figures
     lof_rows = "".join(
-        f'<div class="toc-row"><span class="toc-label">{html_mod.escape(lbl)}</span><span class="toc-dots"></span><span class="toc-pg">{pg}</span></div>'
+        f'<div class="toc-row list-item"><span class="toc-label">{html_mod.escape(lbl)}</span><span class="toc-dots"></span><span class="toc-pg">{pg}</span></div>'
         for lbl, pg in lof_entries
     )
     lof = f"""
@@ -486,7 +526,7 @@ def build_prelim_html(toc_entries, lof_entries, lot_entries, prelim_pages):
 
     # List of Tables
     lot_rows = "".join(
-        f'<div class="toc-row"><span class="toc-label">{html_mod.escape(lbl)}</span><span class="toc-dots"></span><span class="toc-pg">{pg}</span></div>'
+        f'<div class="toc-row list-item"><span class="toc-label">{html_mod.escape(lbl)}</span><span class="toc-dots"></span><span class="toc-pg">{pg}</span></div>'
         for lbl, pg in lot_entries
     )
     lot = f"""
@@ -504,7 +544,7 @@ def build_prelim_html(toc_entries, lof_entries, lot_entries, prelim_pages):
     abbr = f"""
     <div class="page-break">
       <h1 class="front-title">LIST OF ABBREVIATIONS</h1>
-      <table class="rep-table" style="font-size:10.5pt;">
+      <table class="rep-table abbr-table" style="font-size:10.0pt;">
         <colgroup><col style="width:24%;"><col style="width:76%;"></colgroup>
         <thead><tr><th>Abbreviation</th><th>Full Form</th></tr></thead>
         <tbody>{abbr_rows}</tbody>
@@ -593,14 +633,14 @@ def stamp_page_numbers_and_merge(prelim_pdf: str, body_pdf: str, out_pdf: str):
     for idx in range(1, len(pdoc)):
         page = pdoc[idx]
         lbl = to_roman(idx)
-        rect = fitz.Rect(0, 788, page.rect.width, 810)
+        rect = fitz.Rect(0, 792, page.rect.width, 814)
         page.insert_textbox(rect, lbl, fontsize=11, fontname="tiro", color=(0, 0, 0), align=fitz.TEXT_ALIGN_CENTER)
 
     # Stamp Arabic numerals on body pages 1..N
     for idx in range(len(bdoc)):
         page = bdoc[idx]
         lbl = str(idx + 1)
-        rect = fitz.Rect(0, 788, page.rect.width, 810)
+        rect = fitz.Rect(0, 792, page.rect.width, 814)
         page.insert_textbox(rect, lbl, fontsize=11, fontname="tiro", color=(0, 0, 0), align=fitz.TEXT_ALIGN_CENTER)
 
     merged = fitz.open()
@@ -845,7 +885,9 @@ def build_docx(toc_entries, lof_entries, lot_entries, prelim_pages):
     # ---- Chapters 1 to 14 ----
     for blk in ALL_BLOCKS:
         kind = blk[0]
-        if kind == "h1":
+        if kind == "pagebreak":
+            doc.add_page_break()
+        elif kind == "h1":
             doc.add_page_break()
             add_centered(f"{blk[1]}\n{blk[2]}", size=16, bold=True, after=12)
         elif kind == "h2":

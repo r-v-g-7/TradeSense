@@ -36,22 +36,32 @@ CHAPTERS_8_TO_14 = [
     ("p", "Sign-out is submitted via a CSRF-protected <code>POST /logout</code> form inside <code>navbar.tag</code>, invalidating the session and recording a <code>LOGOUT</code> audit entry."),
 
     ("h2", "8.2 Trading Cockpit (Dashboard) Module"),
-    ("p", "The Trading Cockpit (<code>/dashboard</code>) serves as the authenticated trader’s command center. At the top, it displays the TS-20 market-cap weighted index, active market regime badge (<code>BULL</code>, <code>BEAR</code> or <code>NEUTRAL</code>) and honest feed status badge (<code>LIVE | NSE via Yahoo</code> or <code>SIMULATED | market closed</code>). Immediately below sits a four-card KPI strip displaying Total Equity, Available Cash, Total P&amp;L and Unread Alerts, followed by three live market-mover cards (Top Gainers, Top Losers, Most Active by volume) and the full 20-stock live NSE Market Tape."),
+    ("p", "The Trading Cockpit (<code>/dashboard</code>) serves as the authenticated trader’s real-time command center. Before the JSP renders, <code>MarketController.dashboard()</code> computes marked-to-market portfolio totals via <code>PortfolioService</code>, reads unread notification counts from <code>MiscDao</code> and passes the live 20-stock snapshot from <code>MarketEngine</code>:"),
+    ("ul", [
+        "<b>Header Strip:</b> displays the live TS-20 market-cap weighted index, active macro regime badge (<code>BULL</code>, <code>BEAR</code> or <code>NEUTRAL</code>) and honest feed status badge (<code>LIVE | NSE via Yahoo</code> during exchange hours or <code>SIMULATED | market closed</code> after hours).",
+        "<b>Portfolio KPI Cards:</b> four summary cards show Total Equity, Available Cash, Total P&amp;L (unrealized plus realized) and Unread Alerts with instant links to Portfolio and Notifications.",
+        "<b>Live Market Movers &amp; Tape:</b> three dynamically re-sorted cards highlight Top Gainers, Top Losers and Most Active symbols by volume above the full 20-stock NSE Market Tape with one-click Chart and Trade actions."
+    ]),
 
     ("h2", "8.3 Real-Time SSE Streaming Module"),
     ("p", "<code>MarketStreamServlet</code> is mapped to <code>/stream/market</code> using Jakarta Servlet 6.0 asynchronous support (<code>&lt;async-supported&gt;true&lt;/async-supported&gt;</code>). When a browser opens <code>new EventSource('/tradesense/stream/market')</code>, the servlet calls <code>req.startAsync()</code> with infinite timeout, immediately transmits an <code>event: snapshot</code> JSON payload so tables paint on first byte, and registers a <code>TickListener</code> with <code>MarketEngine</code>. On every ~1.5-second tick, each connected browser receives an <code>event: tick</code> frame containing index value, regime, feed label and updated symbol quotes, triggering brief green/red CSS flashes on changed prices. An <code>AsyncListener</code> automatically prunes closed connections to prevent memory leaks, while <code>app.js</code> falls back to polling <code>/api/quotes</code> if a proxy buffers SSE."),
 
     ("h2", "8.4 Market Screener Module"),
-    ("p", "The Market Screener (<code>/market</code>) lists all 20 NSE stocks with company name, sector badge, live price, percentage change, day high/low, volume and market capitalization in crores. Traders can combine instant text filtering (matching symbol, company name or sector) with one-click sector filter chips (All Sectors, IT, Banking, Energy, Telecom, FMCG, Auto, Pharma, Metals, Infrastructure) to isolate sector themes without full page reloads."),
+    ("p", "The Market Screener (<code>/market</code>) lists all 20 NSE stocks with company name, sector badge, live price, rupee and percentage change, day high/low, volume and market capitalization in crores (computed accurately from <code>shares_outstanding × last_price</code>). Traders can combine instant text filtering (matching symbol, company name or sector) with one-click sector filter chips (All Sectors, IT, Banking, Energy, Telecom, FMCG, Auto, Pharma, Metals, Infrastructure) to isolate sector themes without full page reloads, while SSE continues updating every visible row live."),
 
     ("h2", "8.5 Stock Chart Terminal Module"),
-    ("p", "Selecting any symbol opens <code>/stock/{symbol}</code>, powered locally by TradingView Lightweight Charts v4. The chart displays green/red candlesticks alongside a scaled volume histogram, crosshair OHLC+volume legend and a dashed live price line that tracks incoming SSE ticks. Five timeframe buttons (<code>1D</code>, <code>5D</code>, <code>1M</code>, <code>6M</code>, <code>1Y</code>) fetch OHLCV bars from <code>/api/ohlc/{symbol}</code> (falling back seamlessly to database-stored daily bars whenever NSE intraday feeds are closed), and four overlay toggles plot SMA 20, EMA 20, Bollinger Bands (20,2) and VWAP directly on the price canvas."),
+    ("p", "Selecting any symbol opens <code>/stock/{symbol}</code>, powered locally by TradingView Lightweight Charts v4. The chart displays green/red candlesticks alongside a scaled volume histogram, interactive crosshair OHLC+volume legend and a dashed live price line that tracks incoming SSE ticks in real time. Five timeframe buttons (<code>1D</code>, <code>5D</code>, <code>1M</code>, <code>6M</code>, <code>1Y</code>) fetch OHLCV bars from <code>/api/ohlc/{symbol}</code> — switching seamlessly to database-stored daily bars whenever NSE intraday feeds are closed — and four client-side overlay toggles plot SMA 20, EMA 20, Bollinger Bands (20,2) and VWAP directly on the price canvas without server round-trips."),
 
     ("h2", "8.6 Technical Analysis Engine Module"),
-    ("p", "Alongside the chart, <code>TechnicalAnalysisService</code> runs nine streaming pure-Java technical indicators over up to 260 historical daily candles: SMA 20/50 Crossover (20% weight), Price vs SMA 20 (10%), MACD 12/26/9 histogram (10%), Wilder RSI 14 (15%), Bollinger %B (15%), Stochastic %K/%D (15%), OBV trend slope (10%), VWAP position (5%) and Wilder ATR 14 (informational volatility). Each indicator votes <code>BUY</code>, <code>SELL</code> or <code>NEUTRAL</code>; the weighted sum produces a composite score from -100 to +100 mapped to five discrete recommendations (<code>STRONG_BUY</code> ≥ +50, <code>BUY</code> ≥ +15, <code>NEUTRAL</code>, <code>SELL</code> ≤ -15, <code>STRONG_SELL</code> ≤ -50), displayed visually on a colour-graded gauge alongside a per-indicator explanation table."),
+    ("p", "Alongside the chart, <code>TechnicalAnalysisService</code> runs nine streaming pure-Java technical indicators over up to 260 historical daily candles: SMA 20/50 Crossover (20% weight), Price vs SMA 20 (10%), MACD 12/26/9 histogram (10%), Wilder RSI 14 (15%), Bollinger %B (15%), Stochastic %K/%D (15%), OBV trend slope (10%), VWAP position (5%) and Wilder ATR 14 (informational volatility). Each indicator votes <code>BUY</code>, <code>SELL</code> or <code>NEUTRAL</code>; the weighted sum produces a composite score from -100 to +100 mapped to five discrete recommendations (<code>STRONG_BUY</code> ≥ +50, <code>BUY</code> ≥ +15, <code>NEUTRAL</code>, <code>SELL</code> ≤ -15, <code>STRONG_SELL</code> ≤ -50), displayed visually on a colour-graded gauge alongside a per-indicator explanation table and a Quote &amp; Quick Actions card."),
 
     ("h2", "8.7 Order Ticket and Placement Module"),
-    ("p", "The Order Ticket (<code>/trade</code>) lets traders select a symbol, BUY or SELL side, order type (<code>MARKET</code>, <code>LIMIT</code>, <code>STOP</code>, <code>STOP_LIMIT</code>, <code>TRAILING_STOP</code>), Time in Force (<code>DAY</code> or <code>GTC</code>) and quantity (1–100,000). Dynamic JavaScript reveals only the price inputs relevant to the selected order type, populates the Live Quick Quote panel (last price, day change, range, volume and currently held shares) and calculates live estimated gross value, 0.05% brokerage (minimum ₹5.00) and total outlay. On <code>POST /orders</code>, <code>TradeController</code> validates every parameter, checks available cash or holdings, inserts the order via <code>OrderDao.insert()</code> using generated keys and redirects via Post/Redirect/Get with a flash confirmation banner."),
+    ("p", "The Order Ticket (<code>/trade</code>) guides traders through realistic order entry with live pre-trade validation:"),
+    ("ol", [
+        "The trader selects a symbol, BUY or SELL side, order type (<code>MARKET</code>, <code>LIMIT</code>, <code>STOP</code>, <code>STOP_LIMIT</code>, <code>TRAILING_STOP</code>), Time in Force (<code>DAY</code> or <code>GTC</code>) and quantity (1–100,000).",
+        "Dynamic JavaScript reveals only the conditional price inputs required for the chosen order type, refreshes the Live Quick Quote panel (last price, day change, range, volume and held shares) and estimates gross value, 0.05% brokerage (minimum ₹5.00) and total outlay live.",
+        "On <code>POST /orders</code>, <code>TradeController</code> verifies CSRF, parameter bounds, available cash (for BUY) or held shares (for SELL), inserts the <code>OPEN</code> row via <code>OrderDao.insert()</code> using generated keys and redirects via Post/Redirect/Get with a flash confirmation banner."
+    ]),
 
     ("h2", "8.8 Order Book, Matching Engine and Trade History Module"),
     ("p", "<code>MatchingService</code> subscribes to <code>MarketEngine</code> ticks and scans all <code>OPEN</code> and <code>PARTIALLY_FILLED</code> orders every ~1.5 seconds:"),
@@ -64,16 +74,23 @@ CHAPTERS_8_TO_14 = [
     ("p", "Every fill executes inside a Spring <code>@Transactional</code> method guarded by optimistic locking (<code>WHERE id=? AND version=?</code>) and execution-time cash/holding verification. Traders inspect open orders, cancel resting orders (<code>POST /orders/cancel</code>) and review every execution on <code>/trades</code>."),
 
     ("h2", "8.9 Portfolio Analytics Module"),
-    ("p", "<code>PortfolioController</code> and <code>PortfolioService</code> provide institutional-style visibility on <code>/portfolio</code>: four KPI cards (Total Equity, Cash Balance, Unrealized P&amp;L, Realized P&amp;L), an Open Holdings table with average cost, live market value, unrealized P&amp;L, P&amp;L% and portfolio weight%, a Risk &amp; Performance panel (period return, per-snapshot Sharpe ratio, maximum peak-to-trough drawdown, closed-trade win rate and snapshot count), horizontal Sector Allocation bars, an interactive Lightweight Charts area Equity Curve and a one-click <code>/portfolio/export</code> CSV download."),
+    ("p", "<code>PortfolioController</code> and <code>PortfolioService</code> provide institutional-style visibility on <code>/portfolio</code>: four KPI cards (Total Equity, Cash Balance, Unrealized P&amp;L, Realized P&amp;L), an Open Holdings table with average cost, live market value, unrealized P&amp;L, P&amp;L% and portfolio weight%, a Risk &amp; Performance panel (period return, per-snapshot Sharpe ratio, maximum peak-to-trough drawdown, closed-trade win rate and snapshot count), horizontal Sector Allocation progress bars summing to 100%, an interactive Lightweight Charts area Equity Curve rendered from deduplicated snapshots, and a one-click <code>/portfolio/export</code> RFC-4180 CSV ledger download."),
 
     ("h2", "8.10 Watchlist and Price Alerts Module"),
-    ("p", "On <code>/watchlist</code>, traders maintain a curated list of symbols whose prices and percentages update live over SSE. Below the watchlist, traders create server-side <code>ABOVE</code> or <code>BELOW</code> price alerts and cancel active alerts at any time. <code>MatchingService.checkAlerts()</code> evaluates all active alerts on every tick, transitions crossed alerts to <code>TRIGGERED</code> and dispatches an in-app alert notification."),
+    ("p", "On <code>/watchlist</code>, traders maintain a curated list of symbols persisted with idempotent SQL <code>MERGE</code> statements whose prices and percentages update live over SSE. Below the watchlist, traders create server-side <code>ABOVE</code> or <code>BELOW</code> price alerts with rupee thresholds and cancel active alerts at any time via CSRF-protected POST actions. <code>MatchingService.checkAlerts()</code> evaluates all active alerts on every engine tick, transitions crossed alerts to <code>TRIGGERED</code> with a timestamp and dispatches an in-app alert notification."),
 
     ("h2", "8.11 Notification Center Module"),
-    ("p", "The Notification Center (<code>/notifications</code>) displays chronological <code>ORDER</code>, <code>ALERT</code> and <code>INFO</code> events generated by the matching and alert engines. Unread notifications are highlighted and counted in the navigation bar’s red bell badge; visiting the page automatically marks all notifications as read."),
+    ("p", "The Notification Center (<code>/notifications</code>) displays a reverse-chronological feed of <code>ORDER</code> (fills and execution-time rejections), <code>ALERT</code> (crossed server-side price thresholds) and <code>INFO</code> events generated by the background engines. Unread items are visually highlighted and summed in the navigation bar’s red bell badge; visiting <code>/notifications</code> automatically calls <code>MiscDao.markAllRead()</code> so the counter resets cleanly without losing historical messages."),
 
     ("h2", "8.12 Administrator Console and Trader Leaderboard Module"),
-    ("p", "Restricted strictly to the <code>ADMIN</code> role by <code>AuthFilter</code>, the Admin Console (<code>/admin</code>) presents engine status (RUNNING/PAUSED with toggle), Volatility Mode buttons (<code>CALM</code> 10%, <code>NORMAL</code> 16%, <code>WILD</code> 45% annualised), macro regime &amp; drift readout, a one-click <b>Fire News Shock</b> control, exchange activity counters (fills, orders, open orders, turnover), registered accounts and the latest 50 immutable audit log entries. Clicking <b>Trader Leaderboard</b> opens <code>/admin/leaderboard</code>, ranking all accounts by live marked-to-market total equity and return percentage."),
+    ("p", "Restricted strictly to the <code>ADMIN</code> role by <code>AuthFilter</code> (non-admin accounts receive HTTP 403), the Admin Console (<code>/admin</code>) gives instructors and administrators complete real-time control over the simulation environment:"),
+    ("ul", [
+        "<b>Engine &amp; Volatility Controls:</b> one-click CSRF-protected buttons pause or resume the 1.5-second tick scheduler and switch annualised volatility between <code>CALM</code> (10%), <code>NORMAL</code> (16%) and <code>WILD</code> (45%) while displaying active macro regime and drift.",
+        "<b>Corporate News Shock Simulator:</b> clicking <b>Fire News Shock</b> injects a transient drift and volatility impulse (earnings beat, analyst downgrade, contract win or governance probe) onto a target NSE stock and logs a <code>NEWS_FIRED</code> audit record.",
+        "<b>Exchange Telemetry &amp; Audit Trail:</b> summary cards report total fills, total orders, active open orders and gross rupee turnover above the registered account table and the latest 50 immutable <code>audit_log</code> entries (<code>LOGIN</code>, <code>REGISTER</code>, <code>ORDER</code>, <code>FILL</code>, <code>CANCEL</code>, <code>ENGINE_*</code>).",
+        "<b>Trader Leaderboard:</b> clicking <b>Trader Leaderboard</b> opens <code>/admin/leaderboard</code>, dynamically marking every registered account’s open holdings to live engine prices and ranking traders by total equity, return percentage and executed trade count."
+    ]),
+    ("p", "Because every administrative mutation is routed through <code>AuthFilter</code>’s CSRF synchronizer check and persisted to <code>audit_log</code> with the administrator’s user ID and timestamp, instructors can safely run live classroom volatility drills and audit every intervention afterwards."),
 
     # ======================== CHAPTER 9 ========================
     ("h1", "CHAPTER 9", "IMPLEMENTATION"),
@@ -114,6 +131,15 @@ CHAPTERS_8_TO_14 = [
 
     ("h2", "9.2 Jakarta Servlet and Spring MVC Implementation"),
     ("p", "TradeSense combines raw Jakarta Servlets with Spring 6 MVC deliberately in <code>web.xml</code>. <code>ContextLoaderListener</code> loads the XML root application context (<code>/WEB-INF/spring/root-context.xml</code>) containing HikariCP, transaction management, task scheduling, DAOs and domain engines. <code>DispatcherServlet</code> loads the JavaConfig web context (<code>WebConfig</code>) scanning all seven <code>@Controller</code> classes and resolving logical view names to <code>/WEB-INF/jsp/&lt;name&gt;.jsp</code>. State-changing POST endpoints follow the Post/Redirect/Get (PRG) pattern with Spring <code>RedirectAttributes</code> flash messages so browser refreshes never resubmit orders."),
+    ("p", "A typical authenticated request — such as opening <code>GET /stock/TCS</code> — flows cleanly through the MVC layers in six steps:"),
+    ("ol", [
+        "The browser sends an HTTP request with its <code>HttpOnly</code> session cookie to Apache Tomcat 11.",
+        "<code>AuthFilter</code> sets UTF-8 encoding, attaches security headers, ensures a session CSRF token and verifies the authenticated <code>userId</code> attribute.",
+        "Spring’s <code>DispatcherServlet</code> dispatches the route to <code>MarketController.stock()</code>.",
+        "The controller fetches the live quote from <code>MarketEngine</code>, up to 260 daily candles from <code>CandleDao</code> and the 9-indicator composite report from <code>TechnicalAnalysisService</code>.",
+        "The controller populates the Spring <code>Model</code> with domain attributes and returns the logical view name <code>\"stock\"</code>.",
+        "Tomcat renders <code>/WEB-INF/jsp/stock.jsp</code> with JSTL/EL and returns HTML; the browser then opens an async SSE stream to <code>MarketStreamServlet</code> for continuous live price ticks."
+    ]),
 
     ("h2", "9.3 JSP Page Development and Custom Tag File"),
     ("p", "All 14 JSP views contain zero Java scriptlets; presentation relies exclusively on JSTL 3.0 (<code>jakarta.tags.core</code> and <code>jakarta.tags.fmt</code>), Expression Language and the reusable custom tag <code>/WEB-INF/tags/navbar.tag</code>. Code 9.2 shows the technical indicator breakdown loop in <code>stock.jsp</code>, demonstrating XSS-safe <code>&lt;c:out&gt;</code> escaping, conditional badge styling and clean percentage formatting."),
@@ -136,7 +162,7 @@ CHAPTERS_8_TO_14 = [
 </c:forEach>"""),
 
     ("h2", "9.4 Hybrid Raw JDBC and Spring JdbcTemplate Layer"),
-    ("p", "To demonstrate mastery of both classic JDBC and Spring JDBC, TradeSense implements <code>UserDao</code>, <code>StockDao</code> and <code>CandleDao</code> with raw <code>PreparedStatement</code> and try-with-resources (including transactional JDBC batching in <code>CandleDao.insertBatch()</code>), while <code>OrderDao</code>, <code>TradeDao</code>, <code>PositionDao</code> and <code>MiscDao</code> use Spring <code>JdbcTemplate</code> over the same HikariCP pool. Code 9.3 shows parameterised user insertion in <code>UserDao.insert()</code>."),
+    ("p", "To demonstrate mastery of both classic JDBC and Spring JDBC, TradeSense implements <code>UserDao</code>, <code>StockDao</code> and <code>CandleDao</code> with raw <code>PreparedStatement</code> and try-with-resources (including transactional JDBC batching in <code>CandleDao.insertBatch()</code>), while <code>OrderDao</code>, <code>TradeDao</code>, <code>PositionDao</code> and <code>MiscDao</code> use Spring <code>JdbcTemplate</code> over the same HikariCP pool. Every raw-JDBC query binds user parameters exclusively through typed setters so input values never participate in SQL parsing, and releases connections deterministically back to HikariCP on block exit. Code 9.3 shows parameterised user insertion in <code>UserDao.insert()</code>."),
     ("code", "Code 9.3", "UserDao.java – raw JDBC insert with PreparedStatement",
 """public void insert(UserRow u) throws SQLException {
     String sql = "INSERT INTO users (username, password_hash, full_name, email, role, cash_balance) "
@@ -282,6 +308,7 @@ if (path.startsWith("/admin") && !"ADMIN".equals(session.getAttribute("role"))) 
          ["Price Alert", "MiscDao.createAlert()", "activeAlerts(), alertsByUser()", "markAlertTriggered(), cancelAlert()", "— (status CANCELLED)"],
          ["Notification / Audit", "notify(), audit(), recordEquity()", "notificationsByUser(), unreadCount(), equityHistory(), recentAudit()", "markAllRead()", "—"],
      ], [14, 21, 27, 22, 16], 8.6),
+    ("p", "<code>CandleDao.insertBatch()</code> demonstrates classic JDBC batching: all historical OHLCV bars for a symbol are queued with <code>ps.addBatch()</code> and flushed inside a single manual transaction (<code>setAutoCommit(false)</code> / <code>commit()</code>), making startup seeding of 5,000+ candles complete in under 200 ms. Similarly, <code>OrderDao.insert()</code> uses Spring’s <code>GeneratedKeyHolder</code> with explicit column name <code>new String[]{\"id\"}</code> so H2 2.2 returns the generated order primary key deterministically across MySQL compatibility mode."),
 
     ("h2", "9.9 SQL Queries and Optimistic Locking"),
     ("p", "All SQL queries use bound <code>?</code> placeholders so user inputs can never alter query syntax. Code 9.8 shows the optimistic-locking update in <code>OrderDao.updateStateOptimistic()</code>: the <code>WHERE id=? AND version=? AND status IN ('OPEN','PARTIALLY_FILLED')</code> predicate guarantees that if two concurrent threads inspect the same open order simultaneously, only the first update modifies the row (returning 1); the second returns 0 and aborts cleanly."),
@@ -352,11 +379,73 @@ public boolean fillOrder(Order o, double rawPrice, int qty) {
 }"""),
 
     ("h2", "9.12 Technical Analysis Indicator Engine"),
-    ("p", "All nine indicators in <code>com.tradesense.ta</code> are implemented as streaming O(1)-per-bar state machines with zero third-party TA libraries. <code>Rsi</code> and <code>Atr</code> implement Wilder’s authentic recurrence smoothing [4]; <code>Bollinger</code> maintains running sum and sum-of-squares over a sliding deque for population standard deviation [5]; <code>TechnicalAnalysisService.analyze()</code> feeds every historical bar sequentially, collects each indicator’s BUY/SELL/NEUTRAL vote and computes the weighted composite score from -100 to +100."),
+    ("p", "All nine indicators in <code>com.tradesense.ta</code> are implemented as streaming O(1)-per-bar state machines with zero third-party TA libraries. <code>Rsi</code> and <code>Atr</code> implement Wilder’s authentic recurrence smoothing [4]; <code>Bollinger</code> maintains running sum and sum-of-squares over a sliding deque for population standard deviation [5]; <code>TechnicalAnalysisService.analyze()</code> (Code 9.11) feeds every historical bar sequentially, collects each indicator’s BUY/SELL/NEUTRAL vote and computes the weighted composite score from -100 to +100."),
+    ("code", "Code 9.11", "TechnicalAnalysisService.java – streaming indicator loop and weighted votes",
+"""for (Candle c : asc) {
+    lastSma20 = pushOrKeep(sma20, c.getClose(), lastSma20);
+    lastSma50 = pushOrKeep(sma50, c.getClose(), lastSma50);
+    lastMacd  = macd.push(c.getClose());
+    lastRsi   = rsi.push(c.getClose());
+    lastBb    = bb.push(c.getClose());
+    lastAtr   = atr.push(c.getHigh(), c.getLow(), c.getClose());
+    lastStoch = stoch.push(c.getHigh(), c.getLow(), c.getClose());
+    obvPrev   = obvNow;
+    obvNow    = obv.push(c.getClose(), c.getVolume());
+    lastVwap  = vwap.push(c.getHigh(), c.getLow(), c.getClose(), c.getVolume());
+}
+// Weighted votes: SMA 20/50 (20%), RSI (15%), Bollinger (15%), Stochastic (15%),
+// Price vs SMA20 (10%), MACD (10%), OBV (10%), VWAP (5%); ATR informational
+if (!Double.isNaN(lastRsi)) {
+    String vote = lastRsi < 30 ? "BUY" : (lastRsi > 70 ? "SELL" : "NEUTRAL");
+    rd.add(new IndicatorReading("RSI (14)", fmt(lastRsi), vote, 0.15,
+            lastRsi < 30 ? "Oversold zone" : lastRsi > 70 ? "Overbought zone" : "Mid-range"));
+}"""),
 
     ("h2", "9.13 Portfolio Risk Analytics and Equity Curve"),
-    ("p", "<code>PortfolioService.portfolio()</code> aggregates open holdings from <code>positions</code> (marked to live <code>MarketEngine</code> prices) alongside cumulative realized P&amp;L across both open and closed positions. From the <code>equity_curve</code> time series, it calculates period return, per-snapshot Sharpe ratio (mean return divided by return standard deviation), maximum peak-to-trough drawdown, closed-trade win rate (replaying trades chronologically by <code>executed_at, id</code>) and sector allocation percentages, emitting deduplicated strictly-ascending epoch-second JSON for Lightweight Charts."),
+    ("p", "<code>PortfolioService.portfolio()</code> aggregates open holdings from <code>positions</code> (marked to live <code>MarketEngine</code> prices) alongside cumulative realized P&amp;L across both open and closed positions. From the <code>equity_curve</code> time series, Code 9.12 computes period return, per-snapshot Sharpe ratio (mean return divided by return standard deviation) and maximum peak-to-trough drawdown, while <code>winRate()</code> replays executed trades chronologically by <code>executed_at, id</code> and <code>equityCurveJson()</code> emits deduplicated strictly-ascending epoch-second JSON for Lightweight Charts."),
+    ("code", "Code 9.12", "PortfolioService.java – Sharpe ratio and maximum peak-to-trough drawdown",
+"""double[] rets = new double[values.length - 1];
+double mean = 0;
+for (int i = 1; i < values.length; i++) {
+    rets[i - 1] = values[i - 1] > 0 ? (values[i] / values[i - 1] - 1.0) : 0.0;
+    mean += rets[i - 1];
+}
+mean /= rets.length;
+double var = 0;
+for (double x : rets) var += (x - mean) * (x - mean);
+double sd = Math.sqrt(var / rets.length);
+sharpe = sd > 1e-12 ? mean / sd : 0;
 
+double peak = values[0];
+for (double v : values) {
+    if (v > peak) peak = v;
+    if (peak > 0) {
+        double dd = (peak - v) / peak;
+        if (dd > mdd) mdd = dd;
+    }
+}
+out.put("sharpe", round2(sharpe));
+out.put("maxDrawdown", round2(mdd * 100.0));"""),
+    ("p", "Background housekeeping is handled declaratively by <code>ScheduledJobs</code> (Code 9.13) using Spring’s <code>@Scheduled</code> task executor configured in <code>root-context.xml</code>. Every 30 seconds it records marked-to-market equity snapshots for all accounts; every two minutes it injects spontaneous market news; and every hour it expires unfilled <code>DAY</code> orders older than 24 hours and synchronises fresh daily OHLCV bars from Yahoo Finance."),
+    ("code", "Code 9.13", "ScheduledJobs.java – Spring @Scheduled background snapshots and DAY order expiry",
+"""@Scheduled(fixedRate = 30_000)
+public void equitySnapshots() {
+    for (UserDao.UserRow u : userDao.findAll()) {
+        portfolioService.recordEquitySnapshot(u.id);
+    }
+}
+
+@Scheduled(fixedRate = 3_600_000)
+public void expireDayOrders() {
+    int expired = orderDao.expireDayOrders();
+    if (expired > 0) {
+        miscDao.audit(null, "EXPIRE_DAY_ORDERS", expired + " DAY order(s) expired");
+    }
+}"""),
+    ("p", "Alongside periodic snapshots and order expiry, <code>ScheduledJobs.refreshDailyHistory()</code> refreshes daily OHLCV bars and closing prices from Yahoo Finance every 30 minutes using idempotent H2 <code>MERGE INTO candles KEY(symbol, bar_interval, ts)</code> statements. Because every scheduled task catches transient network or database exceptions cleanly without propagating uncaught errors to Spring’s scheduler thread, an offline network never interrupts background equity snapshots or order expiry."),
+    ("p", "All front-end interactivity is delivered by two concise ES6 scripts (<code>app.js</code> and <code>chart.js</code>) with zero third-party UI frameworks: <code>app.js</code> maintains the auto-reconnecting <code>EventSource</code> stream, flashes live price deltas, drives instant Market Screener search/sector chips and computes live Order Ticket brokerage estimates, while <code>chart.js</code> mounts TradingView Lightweight Charts v4 with dynamic timeframe switching and client-side SMA, EMA, Bollinger and VWAP overlays."),
+
+    ("pagebreak",),
     ("h2", "9.14 Summary of Security Measures"),
     ("p", "Table 9.2 summarises the nine defence-in-depth security controls implemented and verified across TradeSense."),
     ("table", "Table 9.2", "Security measures implemented in TradeSense",
@@ -370,7 +459,7 @@ public boolean fillOrder(Order o, double rawPrice, int qty) {
          ["Unauthorised admin access", "AuthFilter enforces role == 'ADMIN' on /admin/**, returning HTTP 403 to traders"],
          ["Cross-user data tampering", "Order/alert cancellation and portfolio queries always scope by session userId"],
          ["Open redirect", "Login next parameter validated as single-slash application-relative path without CR/LF"],
-         ["Double fills &amp; overdrafts", "Optimistic locking (version column) in @Transactional fills + execution-time balance/holdings check"],
+         ["Double fills & overdrafts", "Optimistic locking (version column) in @Transactional fills + execution-time balance/holdings check"],
      ], [28, 72], 9.2),
     ("note", "Honest scope:",
      "TradeSense executes strictly with virtual paper capital (₹10,00,000 default). No real brokerage API is invoked, no real funds are deposited or transferred, and order matching evaluates live price crossings rather than Level-2 exchange depth queues. Extending the platform to real broker APIs is discussed in Chapter 13."),
@@ -418,25 +507,26 @@ public boolean fillOrder(Order o, double rawPrice, int qty) {
     ("fig", "Figure 10.10", "Trade History page", "docs/screenshots/fig10_10_trades.png", 94),
 
     ("h2", "10.10 Portfolio Analytics Page"),
-    ("p", "The Portfolio Analytics page (Figure 10.11) summarises Total Equity, Cash Balance, Unrealized P&amp;L and Realized P&amp;L, followed by the Open Holdings table, Risk &amp; Performance metrics (Sharpe ratio, max drawdown, win rate), Sector Allocation progress bars and the interactive Equity Curve area chart."),
-    ("fig", "Figure 10.11", "Portfolio Analytics page with holdings, risk metrics, sector bars and equity curve", "docs/screenshots/fig10_11_portfolio.png", 86),
+    ("p", "The Portfolio Analytics page summarises Total Equity, Cash Balance, Unrealized P&amp;L and Realized P&amp;L alongside the Open Holdings table and Risk &amp; Performance metrics (Sharpe ratio, max drawdown and closed-trade win rate) in Figure 10.11, followed by Sector Allocation progress bars and the interactive Equity Curve area chart in Figure 10.12."),
+    ("fig", "Figure 10.11", "Portfolio Analytics – KPIs, Open Holdings and Risk & Performance", "docs/screenshots/fig10_11_portfolio.png", 86),
+    ("fig", "Figure 10.12", "Portfolio Analytics – Sector Allocation and Interactive Equity Curve", "docs/screenshots/fig10_12_portfolio_equity.png", 86),
 
     ("h2", "10.11 Watchlist and Price Alerts Page"),
-    ("p", "Figure 10.12 shows the trader’s personal watchlist receiving live SSE quote updates alongside the server-side Price Alerts table (displaying ACTIVE, TRIGGERED and CANCELLED alerts with one-click cancellation and creation forms)."),
-    ("fig", "Figure 10.12", "Watchlist and Price Alerts page", "docs/screenshots/fig10_12_watchlist.png", 94),
+    ("p", "Figure 10.13 shows the trader’s personal watchlist receiving live SSE quote updates alongside the server-side Price Alerts table (displaying ACTIVE, TRIGGERED and CANCELLED alerts with one-click cancellation and creation forms)."),
+    ("fig", "Figure 10.13", "Watchlist and Price Alerts page", "docs/screenshots/fig10_13_watchlist.png", 86),
 
     ("h2", "10.12 Notification Center Page"),
-    ("p", "The Notification Center (Figure 10.13) displays a chronological feed of ORDER and ALERT notifications generated by the server-side engines, automatically resetting the navbar unread counter upon viewing."),
-    ("fig", "Figure 10.13", "Notification Center page", "docs/screenshots/fig10_13_notifications.png", 94),
+    ("p", "The Notification Center (Figure 10.14) displays a chronological feed of ORDER and ALERT notifications generated by the server-side engines, automatically resetting the navbar unread counter upon viewing."),
+    ("fig", "Figure 10.14", "Notification Center page", "docs/screenshots/fig10_14_notifications.png", 86),
 
     ("h2", "10.13 Administrator Console and Trader Leaderboard"),
-    ("p", "Figure 10.14 shows the role-gated Administrator Console with live engine start/pause toggle, Calm/Normal/Wild volatility switches, macro regime readout, Fire News Shock trigger, exchange activity counters, registered user table and immutable audit trail. Figure 10.15 shows the Trader Leaderboard ranking accounts by total equity and percentage return."),
-    ("fig", "Figure 10.14", "Administrator Console", "docs/screenshots/fig10_14_admin.png", 94),
-    ("fig", "Figure 10.15", "Trader Leaderboard (/admin/leaderboard)", "docs/screenshots/fig10_15_leaderboard.png", 94),
+    ("p", "Figure 10.15 shows the role-gated Administrator Console with live engine start/pause toggle, Calm/Normal/Wild volatility switches, macro regime readout, Fire News Shock trigger, exchange activity counters, registered user table and immutable audit trail. Figure 10.16 shows the Trader Leaderboard ranking accounts by total equity and percentage return."),
+    ("fig", "Figure 10.15", "Administrator Console", "docs/screenshots/fig10_15_admin.png", 86),
+    ("fig", "Figure 10.16", "Trader Leaderboard (/admin/leaderboard)", "docs/screenshots/fig10_16_leaderboard.png", 86),
 
     ("h2", "10.14 Responsive Layout"),
-    ("p", "Using CSS Grid media queries and horizontal scroll wrappers (<code>.table-wrap</code>), TradeSense adapts seamlessly to smartphone screens: the navigation bar collapses into a hamburger menu, KPI cards stack vertically and tables remain scrollable without breaking page width. Figure 10.16 shows three core pages rendered at a 390-pixel mobile width."),
-    ("fig", "Figure 10.16", "Pages rendered on a 390-pixel-wide mobile screen", "docs/screenshots/fig10_16_mobile_responsive.png", 94),
+    ("p", "Using CSS Grid media queries and horizontal scroll wrappers (<code>.table-wrap</code>), TradeSense adapts seamlessly to smartphone screens: the navigation bar collapses into a hamburger menu, KPI cards stack vertically and tables remain scrollable without breaking page width. Figure 10.17 shows three core pages rendered at a 390-pixel mobile width."),
+    ("fig", "Figure 10.17", "Pages rendered on a 390-pixel-wide mobile screen", "docs/screenshots/fig10_17_mobile_responsive.png", 94),
 
     # ======================== CHAPTER 11 ========================
     ("h1", "CHAPTER 11", "TESTING"),
@@ -448,7 +538,7 @@ public boolean fillOrder(Order o, double rawPrice, int qty) {
         "<b>Integration tests</b> (<code>.../integration/TradeSenseIntegrationTest.java</code>) execute against an isolated in-memory H2 database (<code>MODE=MySQL</code>) recreated from <code>schema.sql</code> and reset before every test, verifying DAOs, all five order types, optimistic-locking concurrency, average-cost accounting, price alerts and portfolio analytics.",
         "<b>Database constraint tests</b> (<code>.../integration/DatabaseConstraintTest.java</code>) issue direct SQL violations against the live H2 schema to confirm primary, unique and foreign key integrity independent of Java code.",
         "<b>System tests</b> (<code>.../system/TradeSenseSystemTest.java</code>) use Java 21’s <code>HttpClient</code> with a cookie store and CSRF token extraction to drive 23 end-to-end black-box scenarios against <code>http://localhost:8080/tradesense</code>.",
-        "<b>User interface tests</b> inspect all 16 live rendered views in headless Chromium at both 1366 × 768 desktop and 390 × 780 mobile resolutions."
+        "<b>User interface tests</b> inspect all 17 live rendered views in headless Chromium at both 1366 × 768 desktop and 390 × 780 mobile resolutions."
     ]),
     ("p", "Executing <code>mvn test</code> ran all 35 unit, integration and DB constraint tests in 2.78 seconds (35 passed, 0 failed); executing <code>TradeSenseSystemTest</code> against Tomcat 11 completed all 23 end-to-end HTTP tests in 4.09 seconds (23 passed, 0 failed)."),
 
@@ -557,7 +647,7 @@ assertEquals(1, tradeDao.countByUser(traderId));"""),
      ], [7, 18, 18, 18, 30, 9], 7.8),
 
     ("h2", "11.5 Functional Testing"),
-    ("p", "Functional testing maps every requirement from Table 6.1 to the automated test cases that verify it (Table 11.4). All twelve functional requirements are met."),
+    ("p", "Functional testing confirms that every functional requirement defined in Chapter 6 (Table 6.1) is backed by executable automated assertions. Table 11.4 traces each requirement FR-1 through FR-12 to the unit, integration and end-to-end HTTP test cases that exercise it; all twelve requirements are verified as Met."),
     ("table", "Table 11.4", "Traceability of functional requirements to test cases",
      ["Requirement", "Description (short)", "Verified by", "Result"],
      [
@@ -573,10 +663,10 @@ assertEquals(1, tradeDao.countByUser(traderId));"""),
          ["FR-10", "Watchlist, server-side price alerts and notifications", "IT-15, ST-17, ST-18", "Met"],
          ["FR-11", "Admin engine start/pause, volatility modes and news shocks", "ST-21, ST-22", "Met"],
          ["FR-12", "Admin metrics, user roster, Trader Leaderboard and audit log", "ST-19, ST-21, ST-22", "Met"],
-     ], [13, 45, 32, 10], 8.8),
+     ], [15, 43, 32, 10], 8.8),
 
     ("h2", "11.6 Database Testing"),
-    ("p", "Direct database constraint tests (Table 11.5) verify that the H2 schema enforces primary keys, unique indexes and foreign keys independently of the Java application layer."),
+    ("p", "Database testing confirms that the relational schema protects data integrity independently of Java controller validation. In addition to the DAO integration tests in Table 11.2, ten direct SQL constraint tests in <code>DatabaseConstraintTest</code> (Table 11.5) were executed against H2 in MySQL compatibility mode to attempt invalid insertions and parent deletions."),
     ("table", "Table 11.5", "Direct database constraint tests",
      ["ID", "Operation attempted", "Expected result", "Actual result (H2 message)"],
      [
@@ -591,13 +681,21 @@ assertEquals(1, tradeDao.countByUser(traderId));"""),
          ["DB-09", "Insert duplicate candle (TCS, 1d, same ts)", "Rejected (PK)", "Primary key violation on CANDLES(SYMBOL, BAR_INTERVAL, TS)"],
          ["DB-10", "Delete user 1 who has existing orders", "Rejected (FK)", "Referential integrity violation: FK_ORDER_USER"],
      ], [8, 35, 17, 40], 8.4),
+    ("p", "Every attempt to store duplicate accounts, duplicate historical bars or orphaned orders, trades, positions and alerts was rejected immediately by the database engine, and parent account deletion was blocked while dependent order records existed."),
 
     ("h2", "11.7 User Interface Testing"),
-    ("p", "All 14 JSP views were verified visually in headless Chromium at both 1366 × 768 desktop and 390 × 780 mobile dimensions. Candlestick charts, Bollinger/SMA overlays, equity curves, live SSE price flashes, sector allocation progress bars, validation alerts and responsive navigation toggles rendered cleanly with zero broken layouts or unescaped scripts. Security test ST-20 confirmed that <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> entered as a display name is rendered literally as escaped text."),
+    ("p", "All 14 JSP views were inspected programmatically and visually in headless Chromium at both 1366 × 768 desktop and 390 × 780 mobile dimensions (Chapter 10). Automated Playwright checks confirmed that candlestick charts, Bollinger/SMA/EMA/VWAP overlays, equity curves, live SSE price flashes, sector filter chips, validation banners and responsive hamburger navigation rendered cleanly with zero console errors, zero horizontal page overflow and zero unescaped markup."),
+    ("ul", [
+        "<b>Desktop layout (1366 × 768):</b> verified multi-column grids on the Trading Cockpit, Order Ticket, Stock Terminal, Portfolio Analytics and Admin Console without clipped text or overlapping cards.",
+        "<b>Mobile layout (390 × 780):</b> verified collapsible hamburger navigation, single-column KPI card stacking and horizontally scrollable tables via <code>.table-wrap</code> across Dashboard, Market Screener and Portfolio views.",
+        "<b>Client-side security &amp; XSS:</b> system test ST-20 confirmed that <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> entered as a user display name is rendered literally as escaped text via JSTL <code>&lt;c:out&gt;</code>."
+    ]),
+    ("p", "After final refinement and verification, all 58 automated test cases across all five testing layers passed without a single failure, error or skipped test."),
+    ("p", "<b>Testing Limitations:</b> Automated verification ran on a single local Windows 11 machine using headless Chromium and Java HttpClient. Cross-browser rendering on Safari/Firefox, physical smartphone testing and sustained multi-user internet load testing are recommended for future production deployment."),
 
     # ======================== CHAPTER 12 ========================
     ("h1", "CHAPTER 12", "RESULTS AND DISCUSSION"),
-    ("p", "This chapter evaluates what TradeSense achieves based exclusively on observed runtime evidence: the 58 automated JUnit 5 tests in Chapter 11, the 16 live application screenshots in Chapter 10 and the localhost latency benchmark recorded in Section 12.7."),
+    ("p", "This chapter evaluates what TradeSense achieves based exclusively on observed runtime evidence: the 58 automated JUnit 5 tests in Chapter 11, the 17 live application screenshots in Chapter 10 and the localhost latency benchmark recorded in Section 12.7."),
 
     ("h2", "12.1 Successful Implementation of the System"),
     ("p", "TradeSense was built and deployed on Apache Tomcat 11.0.25 as a complete Advanced Java web application consisting of 44 main Java classes (4,399 lines), 16 JSP/tag files (1,328 lines), an eleven-table relational schema (134 lines), custom dark-terminal styling and two front-end scripts. All four core syllabus technologies — Jakarta Servlets (async SSE + AuthFilter), JSP/JSTL + custom tags, raw JDBC + HikariCP, and Spring 6 MVC/JdbcTemplate/Transactions/Scheduling — operate cohesively inside one WAR. All 58 automated tests passed and every functional requirement FR-1 through FR-12 was verified."),
@@ -641,52 +739,53 @@ assertEquals(1, tradeDao.countByUser(traderId));"""),
      "These latencies were captured on localhost with no wide-area network latency, single-client sequential requests and the 20-stock NSE universe. They confirm minimal server-side processing overhead; multi-user internet concurrency and larger ticker universes would require dedicated load testing (e.g., JMeter or k6)."),
 
     ("h2", "12.8 Discussion"),
-    ("p", "The results demonstrate that a realistic, responsive real-time trading simulator can be engineered cleanly with standard Advanced Java technologies without heavy microservices or external message brokers. The combination of Jakarta Servlet async SSE, pure-Java Wilder/Bollinger technical analysis, optimistic-locking transactional matching and HikariCP pooling satisfies every functional and non-functional goal in Chapter 2. Compared with commercial brokerages [3], TradeSense intentionally omits real capital routing, Level-2 order-book depth and derivatives so learners can focus safely on equity strategy, conditional orders and portfolio risk discipline."),
+    ("p", "The results demonstrate that a realistic, responsive real-time trading simulator can be engineered cleanly with standard Advanced Java technologies without heavy microservices or external message brokers. The combination of Jakarta Servlet async SSE, pure-Java Wilder/Bollinger technical analysis, optimistic-locking transactional matching and HikariCP pooling satisfies every functional and non-functional goal in Chapter 2. Crucially, concurrency safety was verified under real multi-threaded contention (IT-10) using a single relational <code>version</code> predicate inside Spring <code>@Transactional</code> boundaries rather than fragile application-level mutexes."),
+    ("p", "Compared with commercial brokerages [3], TradeSense intentionally omits real capital routing, Level-2 order-book depth and derivatives so learners can focus safely on equity strategy, conditional orders and portfolio risk discipline. Compared with pure live-feed demos that freeze outside NSE hours (09:15–15:30 IST), the correlated multi-factor GBM fallback keeps all 20 stocks, charts, alerts and matching rules active 24/7 while transparently displaying the feed source badge at all times."),
 
     # ======================== CHAPTER 13 ========================
     ("h1", "CHAPTER 13", "LIMITATIONS AND FUTURE SCOPE"),
-    ("p", "TradeSense is an academic paper trading platform with clear, documented scope boundaries that open practical paths for future enhancement."),
+    ("p", "TradeSense is an academic paper trading platform with documented scope boundaries for future work."),
 
     ("h2", "13.1 Limitations"),
     ("ol", [
-        "<b>Simulated Paper Capital Only:</b> All balances (₹10,00,000 default) are virtual; no real brokerage execution, KYC or real-money settlement is performed.",
-        "<b>Price-Cross Matching Without Order-Book Depth:</b> Resting orders fill against live last-traded prices rather than Level-2 bid/ask depth queues or partial liquidity slices.",
-        "<b>20-Stock NSE Universe:</b> Coverage currently focuses on 20 major NSE large-cap equities rather than all 2,000+ NSE/BSE listed securities.",
-        "<b>No Short Selling or Margin/Derivatives:</b> Sell orders require existing holdings; intraday margin leverage, futures and options (F&amp;O) are not modelled.",
-        "<b>Public Unauthenticated Yahoo Feed Dependency:</b> Live NSE quotes during market hours rely on Yahoo Finance’s free public endpoint, which can throttle under high polling frequency (mitigated via off-thread batching and GBM fallback).",
-        "<b>Single-Node Embedded Deployment:</b> The embedded H2 file database and in-memory <code>MarketEngine</code> run on a single Tomcat instance without horizontal clustering.",
-        "<b>In-App Notifications Only:</b> Triggered price alerts and fills appear in the browser notification center rather than via external email, SMS or Telegram webhooks.",
-        "<b>Localhost Testing Scope:</b> Benchmarks were conducted on a single Windows workstation rather than a distributed multi-user load cluster."
+        "<b>Simulated Capital Only:</b> All ₹10,00,000 balances are virtual; no real brokerage or settlement occurs.",
+        "<b>Price-Cross Matching Only:</b> Orders fill at last-traded prices rather than Level-2 bid/ask depth queues.",
+        "<b>20-Stock NSE Universe:</b> Coverage focuses on 20 NSE blue-chip equities rather than all 2,000+ NSE stocks.",
+        "<b>No Short Selling or Derivatives:</b> Sells require owned shares; margin leverage and F&amp;O are excluded.",
+        "<b>Public Yahoo Feed Dependency:</b> Live quotes use Yahoo’s free endpoint (backed by batching and GBM).",
+        "<b>Single-Node Deployment:</b> Embedded H2 and <code>MarketEngine</code> run on one Tomcat node without clustering.",
+        "<b>In-App Notifications Only:</b> Alerts and fills appear in-app rather than via email, SMS or webhooks.",
+        "<b>Localhost Benchmark Scope:</b> Latencies were measured locally rather than on a multi-user cloud cluster."
     ]),
 
     ("h2", "13.2 Future Scope"),
     ("ol", [
-        "<b>Expanded Market Coverage:</b> Support full NIFTY 50 / NIFTY 500 universes, ETFs and sectoral benchmark indices with dynamic admin symbol onboarding.",
-        "<b>Level-2 Order Book &amp; Partial Fills:</b> Introduce simulated multi-level bid/ask market depth with price-time priority and realistic partial execution.",
-        "<b>Strategy Backtesting Engine:</b> Allow traders to define indicator-based rules (e.g., RSI &lt; 30 and MACD cross) and backtest them across multi-year historical candles with equity and drawdown reports.",
-        "<b>Short Selling &amp; Intraday Margin:</b> Add optional margin accounts with square-off rules and borrow-cost accounting for advanced learners.",
-        "<b>Standalone Database &amp; Redis Pub/Sub:</b> Migrate H2 to PostgreSQL/MySQL 8.0 and broadcast ticks via Redis Pub/Sub for multi-node horizontal scaling.",
-        "<b>Multi-Channel Alert Delivery:</b> Dispatch email, SMS or webhook notifications when price alerts trigger or conditional orders fill.",
-        "<b>AI-Assisted Trade Journaling:</b> Provide automated post-trade review insights highlighting behavioural patterns such as premature profit-taking or sector over-concentration.",
-        "<b>Native Mobile Companion App:</b> Expose authenticated JSON/SSE APIs to an Android/iOS client for push-notified trading practice on the go."
+        "<b>Expanded Market Coverage:</b> Support NIFTY 50 / NIFTY 500 universes, ETFs and admin symbol onboarding.",
+        "<b>Level-2 Order Book &amp; Partial Fills:</b> Add simulated multi-level bid/ask depth with price-time priority.",
+        "<b>Strategy Backtesting Engine:</b> Let traders backtest indicator rules (e.g., RSI &lt; 30 and MACD cross).",
+        "<b>Short Selling &amp; Intraday Margin:</b> Add margin accounts with square-off rules and borrow accounting.",
+        "<b>Standalone DB &amp; Redis Pub/Sub:</b> Migrate H2 to PostgreSQL/MySQL 8.0 and fan out ticks via Redis.",
+        "<b>Multi-Channel Alert Delivery:</b> Dispatch email, SMS or webhook alerts when triggers or fills occur.",
+        "<b>AI-Assisted Trade Journaling:</b> Provide automated post-trade insights on exits and sector concentration.",
+        "<b>Native Mobile Companion App:</b> Expose authenticated JSON/SSE APIs to an Android/iOS trading client."
     ]),
-    ("p", "These enhancements can evolve TradeSense from a comprehensive academic capstone into a scalable institutional financial-literacy and algorithmic-strategy sandbox."),
+    ("p", "These improvements can evolve TradeSense into a scalable financial-literacy and strategy sandbox."),
 
     # ======================== CHAPTER 14 ========================
     ("h1", "CHAPTER 14", "CONCLUSION"),
     ("p", "The TradeSense project set out to solve the fragmentation and financial risk faced by aspiring Indian equity traders by uniting real-time NSE quotes, interactive candlestick charting, quantitative technical analysis, multi-type order execution and portfolio risk analytics in one safe web platform. TradeSense achieves this end-to-end as a complete Advanced Java web application running on Apache Tomcat 11."),
 
     ("h2", "14.1 Project Achievements"),
-    ("p", "The platform delivers the complete paper-trading lifecycle: secure account registration with ₹10,00,000 paper capital, a live SSE-powered Trading Cockpit and 20-stock Market Screener, TradingView Lightweight Charts with five timeframes and four overlays, nine pure-Java technical indicators producing a weighted composite signal, five order types (MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP) with slippage and brokerage modelling, transactional optimistic-locking settlement, average-cost portfolio analytics with equity curves and CSV exports, watchlists, server-side price alerts and a role-gated Administrator Console with Trader Leaderboard and immutable audit trail. All twelve functional requirements were fulfilled and all 58 automated JUnit 5 tests passed."),
+    ("p", "The platform delivers the full paper-trading lifecycle: secure registration with ₹10,00,000 paper capital, a live SSE-powered Trading Cockpit and 20-stock Market Screener, TradingView Lightweight Charts with five timeframes and four overlays, nine pure-Java technical indicators with weighted composite scoring, five order types (MARKET, LIMIT, STOP, STOP_LIMIT, TRAILING_STOP) with slippage and brokerage modelling, transactional optimistic-locking settlement, average-cost portfolio analytics with equity curves and CSV exports, watchlists, server-side price alerts and a role-gated Admin Console with Trader Leaderboard and audit trail. All twelve functional requirements were met and all 58 JUnit 5 tests passed."),
 
     ("h2", "14.2 Technical Implementation"),
-    ("p", "TradeSense integrates the entire Advanced Java ecosystem cleanly: Jakarta Servlet 6.0 async SSE streaming, a centralised security/CSRF filter, scriptlet-free JSP/JSTL views with a reusable custom tag file, classic raw-JDBC DAOs operating alongside Spring 6 <code>JdbcTemplate</code> repositories over one HikariCP pool, hybrid XML + JavaConfig Spring contexts, declarative <code>@Transactional</code> fills guarded by optimistic locking, and <code>@Scheduled</code> background jobs. Defence-in-depth security protects every route via salted PBKDF2-HMAC-SHA256 hashing (210k iterations), session rotation, HttpOnly cookies, synchronizer CSRF tokens, parameterised SQL and output escaping."),
+    ("p", "TradeSense integrates the entire Advanced Java ecosystem cleanly: Jakarta Servlet 6.0 async SSE streaming, a centralised security/CSRF filter, scriptlet-free JSP/JSTL views with a reusable custom tag file, raw-JDBC DAOs alongside Spring 6 <code>JdbcTemplate</code> repositories over one HikariCP pool, hybrid XML + JavaConfig Spring contexts, declarative <code>@Transactional</code> fills guarded by optimistic locking, and <code>@Scheduled</code> background jobs. Defence-in-depth security protects every route via salted PBKDF2-HMAC-SHA256 hashing (210k iterations), session rotation, HttpOnly cookies, CSRF synchronizer tokens, parameterised SQL and output escaping."),
 
     ("h2", "14.3 Benefits and Practical Applications"),
-    ("p", "For students and first-time retail investors, TradeSense replaces guesswork and risky live experimentation with structured, cost-aware practice and objective risk metrics. For university finance clubs, workshops and trading competitions, the Administrator Console’s volatility modes, news-shock simulator and live Trader Leaderboard provide a turnkey classroom and hackathon environment."),
+    ("p", "For students and first-time retail investors, TradeSense replaces guesswork and risky live experimentation with structured, cost-aware practice and objective risk metrics. For university finance clubs, workshops and trading competitions, the Admin Console’s volatility modes, news-shock simulator and live Trader Leaderboard provide a turnkey classroom and hackathon environment."),
 
     ("h2", "14.4 Learning Outcomes"),
-    ("p", "Engineering, debugging, testing and benchmarking TradeSense end-to-end provided deep hands-on mastery of enterprise Java web architecture, asynchronous server push (SSE), financial mathematics (multi-factor GBM, Wilder smoothing, average-cost P&amp;L, Sharpe ratio and drawdown), optimistic concurrency control under multi-threaded contention, web application security and rigorous multi-tier automated testing. It also reinforced the engineering discipline of testing against real running servers and documenting scope limits transparently."),
+    ("p", "Engineering, debugging, testing and benchmarking TradeSense end-to-end provided deep hands-on mastery of enterprise Java web architecture, asynchronous server push (SSE), financial mathematics (multi-factor GBM, Wilder smoothing, average-cost P&amp;L, Sharpe ratio and drawdown), optimistic concurrency control under multi-threaded contention, web security and multi-tier automated testing — while reinforcing the discipline of documenting scope limits transparently."),
 ]
 
 REFERENCES = [

@@ -17,6 +17,7 @@ venv/
 .hermes-tmp.*
 docs/_build/
 docs/_preview/
+docs/_compare/
 
 # Graft local cache
 /graft/

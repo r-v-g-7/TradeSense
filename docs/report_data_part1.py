@@ -37,11 +37,9 @@ ABBREVIATIONS = [
     ("EMA", "Exponential Moving Average"),
     ("ER", "Entity Relationship"),
     ("GBM", "Geometric Brownian Motion"),
-    ("GTC", "Good Till Cancelled"),
     ("HTML", "HyperText Markup Language"),
     ("HTTP", "HyperText Transfer Protocol"),
     ("IDE", "Integrated Development Environment"),
-    ("IST", "Indian Standard Time (UTC+05:30)"),
     ("JDBC", "Java Database Connectivity"),
     ("JDK", "Java Development Kit"),
     ("JSON", "JavaScript Object Notation"),
@@ -50,21 +48,15 @@ ABBREVIATIONS = [
     ("MACD", "Moving Average Convergence Divergence"),
     ("MVC", "Model–View–Controller"),
     ("NSE", "National Stock Exchange of India"),
-    ("OBV", "On-Balance Volume"),
     ("OHLCV", "Open, High, Low, Close and Volume"),
     ("PBKDF2", "Password-Based Key Derivation Function 2"),
     ("PK / FK", "Primary Key / Foreign Key"),
-    ("P&L", "Profit and Loss"),
-    ("PRG", "Post / Redirect / Get"),
     ("RSI", "Relative Strength Index"),
     ("SMA", "Simple Moving Average"),
     ("SQL", "Structured Query Language"),
     ("SSE", "Server-Sent Events"),
-    ("TA", "Technical Analysis"),
-    ("TIF", "Time in Force"),
     ("UI", "User Interface"),
     ("UML", "Unified Modeling Language"),
-    ("VWAP", "Volume Weighted Average Price"),
 ]
 
 ABSTRACT_PARAS = [
@@ -158,34 +150,29 @@ CHAPTERS_1_TO_7 = [
     ]),
 
     ("h2", "1.4 Introduction to the TradeSense Application"),
-    ("p", "<b>TradeSense</b> is a web-based real-time paper trading and technical analytics platform developed in this project using Advanced Java. After registering or signing in, every trader starts with ₹10,00,000 in paper capital and accesses a 20-stock Indian NSE blue-chip universe spanning nine sectors: IT (TCS, INFY, HCLTECH, WIPRO), Banking (HDFCBANK, ICICIBANK, SBIN), Energy (RELIANCE, ONGC), Telecom (BHARTIARTL, IDEA), FMCG (ITC, HINDUNILVR), Infrastructure (LT), Auto (MARUTI, TATAMOTORS), Pharma (SUNPHARMA, CIPLA) and Metals (TATASTEEL, HINDALCO)."),
-    ("p", "The dashboard streams live price updates every ~1.5 seconds via Server-Sent Events, flashing price ticks green or red and refreshing the TS-20 market-cap weighted index, Top Gainers, Top Losers and Most Active panels without page reloads. Clicking any stock opens a dedicated chart terminal powered by TradingView Lightweight Charts v4 with five timeframes, toggleable overlays (SMA 20, EMA 20, Bollinger Bands, VWAP) and a server-side 9-indicator technical analysis panel producing a weighted composite signal from <code>STRONG_SELL</code> to <code>STRONG_BUY</code>. Traders submit Market, Limit, Stop, Stop-Limit or Trailing Stop orders, manage open orders and watchlists, configure server-side price alerts and review marked-to-market portfolio metrics and CSV trade exports."),
-    ("p", "An administrator logs into the role-gated Admin Console to pause or resume the market engine, switch volatility modes (CALM, NORMAL, WILD), trigger corporate news shocks (earnings beats, downgrades, contract wins, governance probes), view the ranked Trader Leaderboard and inspect the immutable audit log. The application runs on Apache Tomcat 11 with Spring 6.2, Jakarta Servlets 6.0, JSP 3.1, JSTL 3.0, HikariCP and an eleven-table H2 relational database in MySQL compatibility mode."),
+    ("p", "<b>TradeSense</b> is a web-based real-time paper trading and technical analytics platform built in Advanced Java. Every registered trader starts with ₹10,00,000 in paper capital and trades a 20-stock NSE blue-chip universe across nine sectors: IT (TCS, INFY, HCLTECH, WIPRO), Banking (HDFCBANK, ICICIBANK, SBIN), Energy (RELIANCE, ONGC), Telecom (BHARTIARTL, IDEA), FMCG (ITC, HINDUNILVR), Infrastructure (LT), Auto (MARUTI, TATAMOTORS), Pharma (SUNPHARMA, CIPLA) and Metals (TATASTEEL, HINDALCO)."),
+    ("p", "The dashboard streams live quotes every ~1.5 seconds via Server-Sent Events, refreshing the TS-20 market-cap weighted index, Top Gainers, Top Losers and Most Active panels without page reloads. Each stock opens an interactive TradingView Lightweight Charts v4 terminal with five timeframes, four overlays and a server-side 9-indicator technical panel producing a weighted score from <code>STRONG_SELL</code> to <code>STRONG_BUY</code>. Traders submit five order types, manage watchlists and price alerts, and track marked-to-market risk metrics, while administrators control engine volatility, fire news shocks and inspect the Trader Leaderboard and audit log on Apache Tomcat 11."),
 
     ("h2", "1.5 Inspiration from Existing Trading Platforms"),
-    ("p", "TradeSense draws design inspiration from modern Indian retail trading terminals such as <b>Zerodha Kite</b> and <b>TradingView</b> [8], [16]. Zerodha Kite demonstrated that an uncluttered, fast web terminal with clean typography, instant order tickets and transparent brokerage estimates vastly outperforms legacy desktop terminals. TradingView popularised responsive candlestick charting with crosshair OHLC readouts, toggleable technical overlays and clear buy/sell indicator summaries."),
-    ("p", "TradeSense is an academic, zero-risk implementation of these ideas tailored to Advanced Java engineering. Rather than connecting to a live exchange broker API or handling real money, it focuses on implementing the complete server-side engine cleanly — hybrid live/simulated market feed, asynchronous SSE streaming, nine pure-Java technical indicators, transactional order matching with optimistic locking and full portfolio risk analytics."),
+    ("p", "TradeSense draws inspiration from modern Indian retail trading terminals such as <b>Zerodha Kite</b> and <b>TradingView</b> [8], [16], which demonstrated how fast web terminals with clean order tickets, instant brokerage estimates and interactive candlestick overlays outperform legacy desktop clients. TradeSense delivers an academic, zero-risk Advanced Java implementation focused on clean server-side engineering: hybrid live/simulated streaming, nine pure-Java technical indicators, transactional optimistic-locking order matching and full portfolio risk analytics."),
 
     ("h2", "1.6 Scope of the Project"),
     ("p", "The scope of the implemented TradeSense platform encompasses:"),
     ("ul", [
-        "User registration, login and logout with salted PBKDF2-HMAC-SHA256 password hashing (210,000 iterations), session-ID rotation, HttpOnly cookies and per-session CSRF token protection.",
-        "Hybrid 20-stock NSE market engine: polls Yahoo Finance’s public endpoint during NSE trading hours (Mon–Fri 09:15–15:30 IST) and falls back to a correlated multi-factor GBM simulator with macro regimes and news shocks when the market is closed or offline.",
-        "Real-time Server-Sent Events (<code>/stream/market</code>) pushing index values, market regimes, feed badges and per-symbol quote deltas every ~1.5 seconds, with automatic polling fallback.",
-        "Interactive Market Screener with real-time text search and nine sector filter chips, plus a Stock Terminal featuring TradingView Lightweight Charts candlesticks, volume histogram, five timeframes and four client-side indicator overlays.",
-        "Server-side Technical Analysis Engine computing 9 indicators in pure Java (SMA, EMA, Wilder RSI, MACD, Bollinger Bands, Wilder ATR, Stochastic %K/%D, OBV and VWAP) with weighted composite scoring (-100 to +100).",
-        "Server-side Order Matching Engine supporting MARKET, LIMIT, STOP, STOP_LIMIT and TRAILING_STOP orders (DAY/GTC), optimistic locking (<code>version</code> column), 0.08% slippage, 0.05% brokerage (min ₹5.00) and execution-time balance/holding checks.",
-        "Portfolio Analytics Engine with average-cost accounting, realized and unrealized P&amp;L, equity curve charting, per-snapshot Sharpe ratio, maximum drawdown, closed-trade win rate, sector allocation bars and CSV trade export.",
-        "Watchlist management, server-side price alerts (ABOVE/BELOW) evaluated on every tick, an in-app notification center, and a role-gated Administrator Console with engine controls, Trader Leaderboard and audit log."
+        "Secure user registration, login and logout with salted PBKDF2-HMAC-SHA256 hashing (210k iterations), session rotation, HttpOnly cookies and per-session CSRF tokens.",
+        "Hybrid 20-stock NSE market engine polling Yahoo Finance during NSE hours (09:15–15:30 IST) and switching to a correlated multi-factor GBM simulator after hours, pushing live ticks every ~1.5 seconds over async SSE (<code>/stream/market</code>).",
+        "Interactive Market Screener (text search + 9 sector chips) and Stock Terminal with Lightweight Charts candlesticks, 5 timeframes, 4 overlays and 9 server-side pure-Java indicators with weighted composite scoring.",
+        "Server-side Order Matching Engine supporting MARKET, LIMIT, STOP, STOP_LIMIT and TRAILING_STOP orders (DAY/GTC), optimistic locking (<code>version</code>), 0.08% slippage and 0.05% brokerage (min ₹5.00).",
+        "Portfolio Analytics Engine computing average-cost holdings, realized/unrealized P&amp;L, equity curve, Sharpe ratio, max drawdown, win rate, sector allocation bars and CSV trade exports.",
+        "Watchlists, server-side ABOVE/BELOW price alerts, notification center and a role-gated Administrator Console with engine controls, Trader Leaderboard and immutable audit log."
     ]),
-    ("p", "Real brokerage order routing, real money deposits, derivatives (F&amp;O), short selling, Level-2 order-book depth and native mobile apps are outside the scope of this project and are discussed in Chapter 13."),
+    ("p", "Real brokerage routing, real money deposits, derivatives (F&amp;O), short selling, Level-2 depth and native mobile apps are outside scope and discussed in Chapter 13."),
 
     ("h2", "1.7 Motivation"),
-    ("p", "The motivation for TradeSense arose from observing how computer science students and first-time retail investors learn equity markets: most either risk real money prematurely on live brokerage apps or juggle disconnected charting sites and manual Excel trackers that teach nothing about conditional order triggers, slippage or portfolio drawdowns. A unified, browser-accessible paper trading terminal grounded in real NSE equities solves this educational gap directly."),
-    ("p", "From an academic perspective, TradeSense integrates the entire syllabus of Advanced Java Programming (BCSE0551) into one cohesive production-style architecture: raw Jakarta Servlets with asynchronous SSE processing, Servlet Filters for authentication and CSRF defence, JSP with JSTL and custom tag files, raw JDBC <code>PreparedStatement</code> batch DAOs side-by-side with Spring 6 <code>JdbcTemplate</code> repositories, hybrid XML + JavaConfig Spring contexts, declarative <code>@Transactional</code> settlement and <code>@Scheduled</code> background jobs."),
+    ("p", "The motivation arose from seeing students and first-time retail investors either risk real savings prematurely on live brokers or rely on static spreadsheets that ignore conditional order triggers, slippage and drawdowns. Academically, TradeSense integrates the full Advanced Java Programming (BCSE0551) syllabus — async Jakarta Servlets, Servlet Filters, JSP/JSTL + custom tags, raw JDBC + HikariCP, and Spring 6 MVC/JdbcTemplate/Transactions/Scheduling — into one cohesive deployable WAR."),
 
     ("h2", "1.8 Organisation of the Report"),
-    ("p", "Chapter 2 states the problem statement, existing pain points and project objectives. Chapter 3 compares traditional trading practice with the proposed TradeSense platform. Chapter 4 reviews literature on retail trading, stochastic price modelling, order matching and technical indicators. Chapter 5 details the software, hardware and test environment. Chapter 6 presents system analysis and UML, DFD, ER and MVC architecture diagrams. Chapter 7 documents the eleven-table relational database schema and JDBC/HikariCP connectivity. Chapter 8 describes the twelve functional modules, Chapter 9 explains the Advanced Java implementation with source code excerpts, and Chapter 10 presents live desktop and mobile screenshots. Chapter 11 details all 58 automated JUnit 5 tests, Chapter 12 discusses results and measured latency benchmarks, Chapter 13 states limitations and future scope, and Chapter 14 concludes the report."),
+    ("p", "Chapter 2 states the problem and objectives; Chapter 3 compares existing and proposed systems; Chapter 4 reviews related literature; Chapter 5 lists software, hardware and test environments; Chapter 6 presents system analysis and UML/DFD/ER/MVC diagrams; Chapter 7 documents the 11-table database design; Chapter 8 details all twelve modules; Chapter 9 explains the Advanced Java implementation; Chapter 10 showcases 17 live screenshots; Chapter 11 presents all 58 JUnit 5 tests; Chapter 12 discusses results and latency benchmarks; Chapter 13 covers limitations and future scope; and Chapter 14 concludes the report."),
 
     # ======================== CHAPTER 2 ========================
     ("h1", "CHAPTER 2", "PROBLEM STATEMENT AND OBJECTIVES"),
@@ -270,6 +257,7 @@ CHAPTERS_1_TO_7 = [
 
     ("h2", "3.3 Comparison of Existing and Proposed Systems"),
     ("p", "Table 3.1 compares traditional manual practice and fragmented tools with the proposed TradeSense platform across twelve operational dimensions."),
+    ("pagebreak",),
     ("table", "Table 3.1", "Comparison between the existing and the proposed system",
      ["Aspect", "Existing (manual / fragmented) approach", "Proposed system (TradeSense)"],
      [
@@ -398,11 +386,15 @@ CHAPTERS_1_TO_7 = [
          ["Servlet container", "Apache Tomcat 11.0.25 (HTTP port 8080, context path /tradesense)"],
          ["Database engine", "H2 Database 2.2.224 (file mode with MODE=MySQL; in-memory mode for unit/integration tests)"],
          ["Connection pool", "HikariCP 5.1.0 (maximumPoolSize = 20)"],
-         ["Spring &amp; Web libraries", "Spring 6.2.19, Jakarta JSTL 3.0.1, Jackson 2.19.4, Lightweight Charts v4"],
+         ["Spring & Web libraries", "Spring 6.2.19, Jakarta JSTL 3.0.1, Jackson 2.19.4, Lightweight Charts v4"],
          ["Test framework", "JUnit 5 (junit-jupiter 5.10.2) + Java 21 java.net.http.HttpClient"],
          ["Browser for screenshots", "Headless Chromium via Playwright (1366 × 768 desktop and 390 × 780 mobile)"],
          ["Diagram toolchain", "Vector SVG rendered via Chromium at 2.5× retina DPI"],
      ], [32, 68], 9.5),
+    ("pagebreak",),
+    ("h3", "Build, Packaging and Runtime Deployment"),
+    ("p", "TradeSense is packaged as a single self-contained Web Application Archive (<code>target/tradesense.war</code>) using Apache Maven (<code>mvn package</code>). Copying this WAR into Apache Tomcat 11’s <code>webapps/</code> directory automatically explodes and boots the context at <code>/tradesense</code>. During startup, <code>DatabaseSeeder</code> executes <code>src/main/resources/schema.sql</code> idempotently, seeds the 20-stock NSE universe with accurate share counts and historical daily candles, and creates the default <code>demo</code> and <code>admin</code> accounts with salted PBKDF2 hashes."),
+    ("p", "Runtime configuration supports JVM system property overrides without recompiling: passing <code>-Dtradesense.db.url=...</code> redirects HikariCP to an alternate H2 file, in-memory test database or standalone MySQL 8.0 server. Outbound HTTPS calls to Yahoo Finance use conservative connect/read timeouts so offline environments transition cleanly to the multi-factor GBM engine within milliseconds."),
     ("note", "Note on H2 in MySQL compatibility mode:",
      "TradeSense ships with embedded H2 (<code>MODE=MySQL;AUTO_SERVER=TRUE</code>) so the entire application deploys with a single WAR file and zero manual database installation. Because all DAOs rely solely on standard JDBC <code>PreparedStatement</code> and Spring <code>JdbcTemplate</code> over a single HikariCP <code>DataSource</code> bean in <code>root-context.xml</code>, migrating to standalone MySQL 8.0 or PostgreSQL requires changing only the driver dependency and JDBC URL configuration."),
 
@@ -457,25 +449,34 @@ CHAPTERS_1_TO_7 = [
 
     ("h2", "6.5 Data Flow Diagram – Level 1"),
     ("p", "The Level 1 DFD decomposes TradeSense into eight core processes across its relational data stores, drawn in two parts for readability. Figure 6.4 details trader-facing processes: Process 1.0 authenticates users against D1 (<code>users</code>); Process 2.0 streams quotes and runs technical analysis from D2 (<code>stocks</code>) and D3 (<code>candles</code>); Process 3.0 validates and records orders in D4 (<code>orders</code>); Process 4.0 matches open orders transactionally, writing fills to D5 (<code>trades</code>), updating average-cost holdings in D6 (<code>positions</code>) and recording notifications/equity in D8; and Process 5.0 computes portfolio analytics and manages watchlists and alerts in D7."),
-    ("fig", "Figure 6.4", "Data flow diagram – Level 1 (a): trader processes", "docs/diagrams/fig6_4_dfd_level1a.png", 92),
+    ("fig", "Figure 6.4", "Data flow diagram – Level 1 (a): trader processes", "docs/diagrams/fig6_4_dfd_level1a.png", 96),
+    ("pagebreak",),
     ("p", "Figure 6.5 illustrates the administrative and background processes. Process 6.0 applies engine start/pause, volatility changes and news shocks while recording every event in D9 (<code>audit_log</code>). Process 7.0 aggregates user balances, holdings and trade counts for the Admin Console and Trader Leaderboard. Process 8.0 executes scheduled background jobs: 30-second equity curve snapshots, 24-hour DAY order expiry and periodic Yahoo Finance daily OHLCV synchronization."),
-    ("fig", "Figure 6.5", "Data flow diagram – Level 1 (b): administrator and engine processes", "docs/diagrams/fig6_5_dfd_level1b.png", 90),
+    ("fig", "Figure 6.5", "Data flow diagram – Level 1 (b): administrator and engine processes", "docs/diagrams/fig6_5_dfd_level1b.png", 96),
 
     ("h2", "6.6 Entity Relationship Diagram"),
     ("p", "Figure 6.6 shows all eleven entities in the TradeSense relational schema with primary keys, foreign keys, unique constraints and cardinalities. A user places zero or more orders, executes zero or more trades, holds zero or more stock positions, watches zero or more stocks, configures price alerts, receives notifications, accumulates equity snapshots and generates audit events. Each listed stock has many historical daily candles and participates in orders and positions. Chapter 7 documents every table and constraint in detail."),
-    ("fig", "Figure 6.6", "Entity relationship diagram of the TradeSense database", "docs/diagrams/fig6_6_erd.png", 94),
+    ("fig", "Figure 6.6", "Entity relationship diagram of the TradeSense database", "docs/diagrams/fig6_6_erd.png", 96),
 
+    ("pagebreak",),
     ("h2", "6.7 Activity Diagram"),
-    ("p", "Figure 6.7 presents the two-part swimlane activity workflow for order placement and tick-driven settlement. In part (a), the trader submits an order ticket; <code>AuthFilter</code> verifies session and CSRF token; <code>TradeController</code> validates parameters and checks available cash (BUY) or held shares (SELL); valid orders are inserted as <code>OPEN</code> with <code>version = 0</code> and followed by a 302 Post/Redirect/Get redirect. In part (b), on each 1.5-second tick <code>MarketEngine</code> invokes <code>MatchingService</code>, which evaluates price/trailing triggers, computes slippage and commission, re-validates cash/holdings, executes an optimistic-locking <code>UPDATE orders ... WHERE id=? AND version=?</code>, and — only if <code>rows == 1</code> — inserts the trade, updates average-cost position and cash, records an equity snapshot and notifies the trader."),
-    ("fig", "Figure 6.7", "Activity diagram of order placement and tick-driven matching", "docs/diagrams/fig6_7_activity.png", 94),
+    ("p", "Figure 6.7 presents the two-part swimlane activity workflow for order placement and tick-driven settlement. In part (a), the trader submits an order ticket; <code>AuthFilter</code> verifies the authenticated session and per-session CSRF synchronizer token; <code>TradeController</code> validates symbol, order type, quantity and conditional price bounds, then verifies deployable cash (for BUY) or owned shares (for SELL). Invalid tickets re-render with a descriptive error banner, while valid orders are persisted as <code>OPEN</code> with <code>version = 0</code> and followed by an HTTP 302 Post/Redirect/Get redirect."),
+    ("p", "In part (b), on each 1.5-second tick <code>MarketEngine</code> invokes <code>MatchingService</code>, which evaluates price and trailing-stop triggers, applies 0.08% slippage on market/stop fills and 0.05% brokerage (minimum ₹5.00), re-validates cash and holdings against live database state, and executes an optimistic-locking <code>UPDATE orders ... WHERE id=? AND version=?</code>. Only if <code>rows == 1</code> does the transaction proceed to insert the immutable trade ledger entry, upsert average-cost positions, update cash balance, append an equity snapshot and dispatch a fill notification; any concurrent race seeing <code>rows == 0</code> aborts cleanly without duplicating trades."),
+    ("pagebreak",),
+    ("fig", "Figure 6.7", "Activity diagram of order placement and tick-driven matching", "docs/diagrams/fig6_7_activity.png", 96),
 
+    ("pagebreak",),
     ("h2", "6.8 Sequence Diagram"),
-    ("p", "Figure 6.8 traces the exact method and SQL interactions when a logged-in trader submits an order and the matching engine settles it on the next market tick. The browser posts the CSRF-protected form to <code>/orders</code>; <code>TradeController</code> verifies cash/holdings and calls <code>OrderDao.insert()</code> (retrieving the generated order ID via <code>KeyHolder</code>), then returns HTTP 302 to prevent duplicate submission on browser refresh. When <code>MarketEngine</code> fires its next tick, <code>MatchingService.onTick()</code> loads open orders and calls <code>fillOrder()</code> inside a Spring transaction, performing the optimistic-lock <code>UPDATE</code>, inserting the <code>trades</code> record, upserting <code>positions</code>, debiting/crediting <code>users.cash_balance</code> and committing atomically."),
-    ("fig", "Figure 6.8", "Sequence diagram for placing and matching an order", "docs/diagrams/fig6_8_sequence.png", 94),
+    ("p", "Figure 6.8 traces the exact method and SQL interactions across the browser, <code>AuthFilter</code>, <code>TradeController</code>, <code>OrderDao</code>, <code>MatchingService</code>, <code>PositionDao</code>/<code>UserDao</code> and the H2 relational database when a logged-in trader submits an order and the matching engine settles it on the next market tick."),
+    ("p", "First, the browser posts the CSRF-protected ticket to <code>/orders</code>; <code>AuthFilter</code> validates the synchronizer token and session, and <code>TradeController</code> checks buying power or holdings before calling <code>OrderDao.insert()</code> (retrieving the generated primary key via <code>KeyHolder</code>) and issuing HTTP 302. On the subsequent 1.5-second tick, <code>MarketEngine</code> invokes <code>MatchingService.onTick()</code>, which opens a Spring <code>@Transactional</code> boundary, runs <code>OrderDao.updateStateOptimistic()</code>, inserts the fill into <code>trades</code>, upserts <code>positions</code>, updates <code>users.cash_balance</code> and commits atomically."),
+    ("p", "If a concurrent thread attempts to fill the same resting order simultaneously, the second thread’s <code>UPDATE orders ... WHERE id=? AND version=?</code> returns zero affected rows and immediately aborts without writing a duplicate trade or debiting cash twice, guaranteeing strict financial consistency across every market tick."),
+    ("pagebreak",),
+    ("fig", "Figure 6.8", "Sequence diagram for placing and matching an order", "docs/diagrams/fig6_8_sequence.png", 98),
 
+    ("pagebreak",),
     ("h2", "6.9 MVC Architecture"),
     ("p", "TradeSense applies the Model–View–Controller pattern [8] across Spring MVC and Jakarta Servlets. Figure 6.9 traces a stock terminal request (<code>GET /stock/TCS</code>) through Controller, Model and View, and Table 6.2 enumerates the components in every layer."),
-    ("fig", "Figure 6.9", "MVC and SSE request flow for the stock terminal", "docs/diagrams/fig6_9_mvc.png", 90),
+    ("fig", "Figure 6.9", "MVC and SSE request flow for the stock terminal", "docs/diagrams/fig6_9_mvc.png", 92),
     ("table", "Table 6.2", "MVC components of TradeSense",
      ["Layer", "Components", "Responsibility"],
      [
@@ -563,7 +564,7 @@ CHAPTERS_1_TO_7 = [
          ["CANCELLED", "Cancelled by trader before execution", "Final state; ignored by matching engine"],
          ["REJECTED", "Rejected at execution time due to insufficient cash/holdings", "Final state; notification sent to trader"],
          ["EXPIRED", "Unfilled DAY order expired after 24 hours by ScheduledJobs", "Final state; GTC orders never expire"],
-     ], [20, 34, 46], 9.2),
+     ], [24, 32, 44], 9.2),
 
     ("h2", "7.5 Trades Table"),
     ("p", "Every executed fill inserts an immutable record into <code>trades</code> linking back to both <code>orders(id)</code> and <code>users(id)</code>, recording the actual post-slippage fill price and brokerage commission."),
@@ -676,6 +677,8 @@ CHAPTERS_1_TO_7 = [
   <property name="dataSource" ref="dataSource"/>
 </bean>
 <tx:annotation-driven transaction-manager="transactionManager"/>"""),
+    ("p", "Every raw-JDBC DAO method follows the same disciplined resource pattern: it borrows a pooled connection via <code>ConnectionManager.getConnection()</code> inside a Java try-with-resources block, binds parameters using typed <code>PreparedStatement</code> setters (<code>setString</code>, <code>setLong</code>, <code>setDouble</code>, <code>setTimestamp</code>) and maps each <code>ResultSet</code> row cleanly into a domain model. For bulk historical ingestion, <code>CandleDao.insertBatch()</code> disables auto-commit, batches up to 260 daily OHLCV rows per stock using <code>addBatch()</code>/<code>executeBatch()</code>, commits atomically and restores auto-commit inside a <code>finally</code> guard."),
+    ("p", "For multi-table trade settlement, <code>MatchingService.fillOrder()</code> runs inside a Spring <code>@Transactional</code> boundary managed by <code>DataSourceTransactionManager</code>. If any step — the optimistic-lock order update, trade ledger insertion, average-cost position upsert or cash debit/credit — throws a runtime exception, the entire unit of work rolls back cleanly so cash balances and holdings never drift out of sync."),
     ("note", "Connection pooling:",
      "Using HikariCP with 20 pooled connections avoids TCP/file-lock setup overhead on every HTTP request and every 1.5-second matching-engine tick. Because both raw-JDBC DAOs and Spring <code>JdbcTemplate</code> DAOs obtain connections from the same pool, transactional integrity and connection reuse work uniformly across the entire application."),
 ]
