@@ -78,30 +78,98 @@ body {
 }
 .page-break { page-break-before: always; break-before: page; }
 
-/* Cover Page (exact NIET reference font sizes & vertical geometry) */
-.cover {
+/* Cover Page (New Report Style) */
+.cover-new {
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 690pt;
+  margin: 0;
+  padding: 0;
 }
-.cover-title { font-size: 17pt; font-weight: 700; line-height: 20pt; margin: 0 0 18pt; text-transform: uppercase; }
-.cover-italic { font-size: 14pt; font-weight: 700; font-style: italic; line-height: 23pt; margin: 0 0 4pt; }
-.cover-in { font-size: 14pt; font-weight: 700; margin: 2pt 0 6pt; }
-.cover-course { font-size: 14pt; font-weight: 700; line-height: 18pt; margin: 0 0 8pt; }
-.cover-sem { font-size: 14pt; font-weight: 700; margin: 0 0 6pt; }
-.cover-branch { font-size: 16pt; font-weight: 700; margin: 0 0 14pt; }
-.cover-by { font-size: 14pt; font-weight: 700; margin: 4pt 0 6pt; }
-.cover-student { font-size: 12pt; margin: 3pt 0; }
-.cover-sup-lbl { font-size: 12pt; font-style: italic; margin: 14pt 0 4pt; }
-.cover-sup-name { font-size: 14pt; font-weight: 700; margin: 0 0 3pt; }
-.cover-sup-desig { font-size: 12pt; font-weight: 700; margin: 0 0 10pt; }
-.cover-logo { margin: 8pt auto 12pt; }
-.cover-logo img { width: 166pt; height: auto; display: block; margin: 0 auto; }
-.cover-dept { font-size: 12pt; font-weight: 700; line-height: 20pt; margin: 0; }
-.cover-inst { font-size: 14pt; font-weight: 700; line-height: 17.5pt; margin: 4pt 0 0; }
-.cover-date { font-size: 14pt; font-weight: 700; margin-top: 14pt; }
+.cover-title-new {
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 24pt;
+  margin-top: 2pt;
+  margin-bottom: 22pt;
+}
+.cover-sub-new {
+  font-size: 14pt;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 18pt;
+  margin-bottom: 20pt;
+}
+.cover-in-new {
+  font-size: 14pt;
+  font-weight: 700;
+  margin-bottom: 20pt;
+}
+.cover-course-new {
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 18pt;
+  margin-bottom: 20pt;
+}
+.cover-sem-new {
+  font-size: 14pt;
+  font-weight: 700;
+  margin-bottom: 20pt;
+}
+.cover-branch-new {
+  font-size: 16pt;
+  font-weight: 700;
+  margin-bottom: 10pt;
+}
+.cover-by-new {
+  font-size: 14pt;
+  font-weight: 700;
+  margin-bottom: 18pt;
+}
+.cover-student-new {
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 5pt 0;
+}
+.cover-sup-box-new {
+  margin-top: 24pt;
+  margin-bottom: 14pt;
+}
+.cover-sup-lbl-new {
+  font-size: 12pt;
+  font-weight: 700;
+  margin-bottom: 4pt;
+}
+.cover-sup-name-new {
+  font-size: 14pt;
+  font-weight: 700;
+  margin-bottom: 4pt;
+}
+.cover-sup-desig-new {
+  font-size: 12pt;
+  font-weight: 700;
+}
+.cover-logo-new {
+  margin: 10pt auto 12pt;
+}
+.cover-logo-new img {
+  width: 166pt;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.cover-inst-box-new {
+  margin-top: 6pt;
+}
+.cover-dept-new {
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 16pt;
+  margin-bottom: 4pt;
+}
+.cover-inst-new {
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 18.5pt;
+}
 
 /* Headings */
 h1.front-title, h1.chap-title {
@@ -394,86 +462,82 @@ def build_body_html():
 
 def build_prelim_html(toc_entries, lof_entries, lot_entries, prelim_pages):
     m = METADATA
-    logo_uri = img_data_uri("docs/niet_logo.png")
-    students_html = "".join(
-        f'<div class="cover-student">{html_mod.escape(name)} <b>({html_mod.escape(roll)})</b></div>'
-        for name, roll in m["students"]
-    )
-    stud_inline = " and ".join(f"{name} <b>({roll})</b>" for name, roll in m["students"])
-    decl_members = ""
-    for i, (name, roll) in enumerate(m["students"], 1):
-        decl_members += f"""
-        <p style="margin-top:14pt;text-align:left;">{i}.) {html_mod.escape(name)} <b>({html_mod.escape(roll)})</b></p>
-        <p class="sig-line">________________________</p>
-        <p class="sig-sub">(Candidate’s Signature)</p>
-        """
+    logo_uri = img_data_uri("docs/niet_logo_new.png")
 
-    # Cover Page (Page 1 - no page number)
+    # Cover Page (Page 1 - New Report Style matching Lumière reference)
     cover = f"""
-    <div class="cover">
-      <div>
-        <div class="cover-title">{html_mod.escape(m['title_upper']).replace(chr(10), '<br>')}</div>
-        <div class="cover-italic">A Report Submitted in<br>Partial Fulfilment for<br>award of Bachelor of Technology</div>
-        <div class="cover-in">In</div>
-        <div class="cover-course">{html_mod.escape(m['course']).replace(chr(10), '<br>')}</div>
-        <div class="cover-sem">{html_mod.escape(m['semester'])}</div>
-        <div class="cover-branch">{html_mod.escape(m['branch'])}</div>
-        <div class="cover-by">By</div>
-        {students_html}
-        <div class="cover-sup-lbl">Under the supervision of</div>
-        <div class="cover-sup-name">{html_mod.escape(m['supervisor'])}</div>
-        <div class="cover-sup-desig">{html_mod.escape(m['supervisor_designation'])}</div>
+    <div class="cover-new">
+      <div class="cover-title-new">TradeSense – Real-Time Paper Trading and<br>Analytics Platform</div>
+      <div class="cover-sub-new">A Report Submitted in<br>Partial Fulfilment for<br>award of Bachelor of Technology</div>
+      <div class="cover-in-new">In</div>
+      <div class="cover-course-new">ADVANCED JAVA PROGRAMMING<br>(BCSE0551)</div>
+      <div class="cover-sem-new">Vth SEMESTER</div>
+      <div class="cover-branch-new">COMPUTER SCIENCE &amp; ENGINEERING</div>
+      <div class="cover-by-new">By</div>
+      <div class="cover-student-new">Riddhi Vinayak Garg (2401330100276)</div>
+      <div class="cover-student-new">Prateek Singh Pal (2401330100253)</div>
+      <div class="cover-sup-box-new">
+        <div class="cover-sup-lbl-new">Under the Supervision of</div>
+        <div class="cover-sup-name-new">{html_mod.escape(m['supervisor'])}</div>
+        <div class="cover-sup-desig-new">{html_mod.escape(m['supervisor_designation'])}</div>
       </div>
-      <div class="cover-logo"><img src="{logo_uri}" alt="NIET Greater Noida Logo"/></div>
-      <div>
-        <div class="cover-dept">Department of Computer Science &amp; Engineering<br>School of Computer Science and Information Technology</div>
-        <div class="cover-inst">{html_mod.escape(m['institute'])}<br>GREATER NOIDA<br>(An Autonomous Institute)<br>Affiliated to<br>{html_mod.escape(m['university'])}</div>
-        <div class="cover-date">{html_mod.escape(m['month_year'])}</div>
-      </div>
-    </div>
-    """
-
-    # Certificate (i)
-    cert = f"""
-    <div class="page-break">
-      <h1 class="front-title">CERTIFICATE</h1>
-      <p>This is to certify that the project report entitled <b>“{html_mod.escape(m['title_inline'])}”</b> submitted by {stud_inline} in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in {html_mod.escape(m['branch_title'])} of Dr. A.P.J. Abdul Kalam Technical University, Lucknow is a record of bona fide work carried out by them under my supervision and guidance during the academic session {html_mod.escape(m['session'])}.</p>
-      <p>The matter embodied in this report has not been submitted, in part or in full, to any other university or institute for the award of any degree or diploma.</p>
-      <div class="sig-block">
-        <p style="margin-bottom:14pt;">Signature: ____________________</p>
-        <p style="margin-bottom:10pt;">Name of mentor:- <b>{html_mod.escape(m['supervisor'])}</b></p>
-        <p style="font-size:13.5pt;margin-bottom:10pt;">CSE &amp; M.TECH INT.</p>
-        <p style="margin-bottom:10pt;">Designation:- {html_mod.escape(m['supervisor_designation'])}</p>
-        <p>NIET, Gr. Noida</p>
+      <div class="cover-logo-new"><img src="{logo_uri}" alt="NIET Greater Noida Logo"/></div>
+      <div class="cover-inst-box-new">
+        <div class="cover-dept-new">Department of Computer Science &amp; Engineering<br>School of Computer Science and Information Technology</div>
+        <div class="cover-inst-new">{html_mod.escape(m['institute'])}<br>GREATER NOIDA<br>(An Autonomous Institute)<br>Affiliated to<br>{html_mod.escape(m['university'])}</div>
       </div>
     </div>
     """
 
-    # Declaration (ii)
+    # Declaration (Page i)
     lead_name, lead_roll = m["students"][0]
     decl = f"""
     <div class="page-break">
-      <h1 class="front-title">DECLARATION</h1>
-      <p>We hereby declare that the work presented in this project report entitled <b>“{html_mod.escape(m['title_inline'])}”</b>, submitted in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in {html_mod.escape(m['branch_title'])} at {html_mod.escape(m['institute_title'])}, is an authentic record of our own work carried out under the supervision of {html_mod.escape(m['supervisor'])}, {html_mod.escape(m['supervisor_designation'])}.</p>
-      <p>The software described in this report was designed, implemented and tested by us. Wherever the work of others has been used, it has been acknowledged and cited in the references. The matter embodied in this report has not been submitted by us for the award of any other degree or diploma.</p>
-      <div class="sig-block">
-        <p style="margin-bottom:4pt;"><u><b>Team Leader:</b></u></p>
-        <p style="margin-bottom:18pt;">{html_mod.escape(lead_name)} <b>({html_mod.escape(lead_roll)})</b></p>
-        <p class="sig-line">________________________</p>
-        <p class="sig-sub">(Candidate’s Signature)</p>
-        <p style="margin-top:16pt;margin-bottom:4pt;"><u><b>Team Members:</b></u></p>
-        {decl_members}
+      <h1 class="front-title" style="font-size:14pt;font-weight:700;margin-top:22pt;margin-bottom:44pt;">DECLARATION</h1>
+      <p style="font-size:12pt;line-height:16.5pt;margin-bottom:56pt;text-align:justify;">We hereby declare that the work presented in this report was carried out by me. We have not submitted the matter embodied in this report for the award of any degree or diploma of any other University or Institute.</p>
+      
+      <div style="text-align:left;font-size:12pt;">
+        <p style="margin-bottom:8pt;"><u><b>Team Leader:</b></u></p>
+        <p style="margin-bottom:34pt;"><i>{html_mod.escape(lead_name)} (Roll No.: {html_mod.escape(lead_roll)})</i></p>
+        <p style="margin-bottom:4pt;">______________________</p>
+        <p style="margin-bottom:30pt;"><i>(Candidate’s Signature)</i></p>
+        
+        <p style="margin-bottom:12pt;"><u><b>Team Members:</b></u></p>
+        <p style="margin-bottom:34pt;"><i>1.) {html_mod.escape(m['students'][1][0])} (Roll No.: {html_mod.escape(m['students'][1][1])})</i></p>
+        <p style="margin-bottom:4pt;">_______________________</p>
+        <p><i>(Candidate’s Signature)</i></p>
       </div>
     </div>
     """
 
-    # Acknowledgement (iii)
+    # Certificate (Page ii)
+    cert = f"""
+    <div class="page-break">
+      <h1 class="front-title" style="font-size:16pt;font-weight:700;margin-top:14pt;margin-bottom:56pt;">CERTIFICATE</h1>
+      <p style="font-size:12pt;line-height:17.5pt;margin-bottom:16pt;text-align:justify;">Certified that <b>{html_mod.escape(m['students'][0][0])} ({html_mod.escape(m['students'][0][1])})</b> and <b>{html_mod.escape(m['students'][1][0])} ({html_mod.escape(m['students'][1][1])})</b> have carried out the project work presented in this Project Report in partial fulfillment of the requirements for the award of <b>Bachelor of Technology</b>, <b>CSE, 3rd Year, 5th Sem</b> from <b>Noida Institute of Engineering &amp; Technology</b> under my supervision.</p>
+      <p style="font-size:12pt;line-height:17.5pt;margin-bottom:50pt;text-align:justify;">The project entitled <b>{html_mod.escape(m['title_inline'])}</b> is an original work of the candidates.</p>
+      
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:42pt;font-size:12pt;line-height:16pt;">
+        <div>
+          Signature:____________
+        </div>
+        <div style="text-align:right;">
+          {html_mod.escape(m['supervisor'])}<br>
+          Assistant Professor<br>
+          CSE &amp; M.TECH INT.<br>
+          NIET, Gr. Noida
+        </div>
+      </div>
+    </div>
+    """
+
+    # Acknowledgement (Page iii)
     ack = f"""
     <div class="page-break">
-      <h1 class="front-title">ACKNOWLEDGEMENT</h1>
-      <p>I would like to express my heartfelt gratitude to <b>{html_mod.escape(m['supervisor'])}</b> for their invaluable guidance, support, and constant supervision throughout the development of this project. Their expertise and encouragement have been pivotal in shaping the project.</p>
-      <p>I would also like to extend my thanks and appreciation to our esteemed <b>HOD ({html_mod.escape(m['hod'])})</b> for her continuous motivation and support. Her encouragement has been instrumental in completing this project successfully.</p>
-      <p>Finally, I am deeply thankful to my peers and everyone who directly or indirectly contributed to this project with their knowledge, advice, and assistance.</p>
+      <h1 class="front-title" style="font-size:14pt;font-weight:700;margin-top:14pt;margin-bottom:50pt;">ACKNOWLEDGEMENT</h1>
+      <p style="font-size:12pt;line-height:16.5pt;margin-bottom:18pt;text-align:justify;">I would like to express my heartfelt gratitude to <b>{html_mod.escape(m['supervisor'])}</b> for his invaluable guidance, support, and constant supervision throughout the development of this project. His expertise and encouragement have been pivotal in shaping the project.</p>
+      <p style="font-size:12pt;line-height:16.5pt;margin-bottom:18pt;text-align:justify;">I would also like to extend my thanks and appreciation to our esteemed <b>HOD ({html_mod.escape(m['hod'])})</b> for her continuous motivation and support. Their encouragement has been instrumental in completing this project successfully.</p>
+      <p style="font-size:12pt;line-height:16.5pt;margin-bottom:12pt;text-align:justify;">Finally, I am deeply thankful to my peers and everyone who directly or indirectly contributed to this project with their knowledge, advice, and assistance.</p>
     </div>
     """
 
@@ -490,8 +554,8 @@ def build_prelim_html(toc_entries, lof_entries, lot_entries, prelim_pages):
     # Table of Contents
     toc_rows = []
     for title, pg in [
-        ("Certificate", prelim_pages.get("CERTIFICATE", "i")),
-        ("Declaration", prelim_pages.get("DECLARATION", "ii")),
+        ("Declaration", prelim_pages.get("DECLARATION", "i")),
+        ("Certificate", prelim_pages.get("CERTIFICATE", "ii")),
         ("Acknowledgement", prelim_pages.get("ACKNOWLEDGEMENT", "iii")),
         ("Abstract", prelim_pages.get("ABSTRACT", "iv")),
         ("List of Figures", prelim_pages.get("LIST OF FIGURES", "viii")),
@@ -552,7 +616,7 @@ def build_prelim_html(toc_entries, lof_entries, lot_entries, prelim_pages):
     </div>
     """
 
-    return f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{REPORT_CSS}</style></head><body>{cover}{cert}{decl}{ack}{abstract}{toc}{lof}{lot}{abbr}</body></html>'
+    return f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{REPORT_CSS}</style></head><body>{cover}{decl}{cert}{ack}{abstract}{toc}{lof}{lot}{abbr}</body></html>'
 
 
 def render_html_to_pdf(browser, html_str: str, out_path: str):
@@ -613,7 +677,7 @@ def scan_body_pages(body_pdf_path: str):
 def scan_prelim_pages(prelim_pdf_path: str):
     doc = fitz.open(prelim_pdf_path)
     out = {}
-    targets = ["CERTIFICATE", "DECLARATION", "ACKNOWLEDGEMENT", "ABSTRACT",
+    targets = ["DECLARATION", "CERTIFICATE", "ACKNOWLEDGEMENT", "ABSTRACT",
                "TABLE OF CONTENTS", "LIST OF FIGURES", "LIST OF TABLES", "LIST OF ABBREVIATIONS"]
     for t in targets:
         for i in range(1, len(doc)):  # skip cover page 0
@@ -629,12 +693,20 @@ def stamp_page_numbers_and_merge(prelim_pdf: str, body_pdf: str, out_pdf: str):
     pdoc = fitz.open(prelim_pdf)
     bdoc = fitz.open(body_pdf)
 
+    # Draw double border on first 4 pages (Cover, Declaration, Certificate, Acknowledgement)
+    r_outer = fitz.Rect(24.0, 24.0, 571.4, 818.0)
+    r_inner = fitz.Rect(25.44, 25.44, 570.0, 816.6)
+    for p_idx in range(min(4, len(pdoc))):
+        p = pdoc[p_idx]
+        p.draw_rect(r_outer, color=(0, 0, 0), width=0.5)
+        p.draw_rect(r_inner, color=(0, 0, 0), width=0.5)
+
     # Stamp Roman numerals on prelim pages 1..end (skip Cover page 0)
     for idx in range(1, len(pdoc)):
         page = pdoc[idx]
         lbl = to_roman(idx)
-        rect = fitz.Rect(0, 792, page.rect.width, 814)
-        page.insert_textbox(rect, lbl, fontsize=11, fontname="tiro", color=(0, 0, 0), align=fitz.TEXT_ALIGN_CENTER)
+        rect = fitz.Rect(0, 770, page.rect.width, 792)
+        page.insert_textbox(rect, lbl, fontsize=12, fontname="tiro", color=(0, 0, 0), align=fitz.TEXT_ALIGN_CENTER)
 
     # Stamp Arabic numerals on body pages 1..N
     for idx in range(len(bdoc)):
@@ -784,68 +856,111 @@ def build_docx(toc_entries, lof_entries, lot_entries, prelim_pages):
         return t
 
     # ---- Cover Page ----
-    add_centered(m["title_upper"], size=17, bold=True, after=14)
-    add_centered("A Report Submitted in\nPartial Fulfilment for\naward of Bachelor of Technology", size=14, bold=True, italic=True, after=8)
-    add_centered("In", size=14, bold=True, after=8)
-    add_centered(m["course"], size=13, bold=True, after=8)
-    add_centered(m["semester"], size=13, bold=True, after=8)
-    add_centered(m["branch"], size=15.5, bold=True, after=12)
-    add_centered("By", size=13, bold=True, after=6)
+    add_centered("TradeSense – Real-Time Paper Trading and\nAnalytics Platform", size=20, bold=True, after=20)
+    add_centered("A Report Submitted in\nPartial Fulfilment for\naward of Bachelor of Technology", size=14, bold=True, italic=True, after=16)
+    add_centered("In", size=14, bold=True, after=16)
+    add_centered("ADVANCED JAVA PROGRAMMING\n(BCSE0551)", size=14, bold=True, after=16)
+    add_centered("Vth SEMESTER", size=14, bold=True, after=16)
+    add_centered("COMPUTER SCIENCE & ENGINEERING", size=16, bold=True, after=10)
+    add_centered("By", size=14, bold=True, after=14)
     for name, roll in m["students"]:
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_after = Pt(4)
-        r1 = p.add_run(f"{name} ")
-        r1.font.name = "Times New Roman"; r1.font.size = Pt(13)
-        r2 = p.add_run(f"({roll})")
-        r2.font.name = "Times New Roman"; r2.font.size = Pt(13); r2.bold = True
-    add_centered("Under the supervision of", size=12, italic=True, before=8, after=3)
-    add_centered(m["supervisor"], size=13, bold=True, after=2)
+        add_centered(f"{name} ({roll})", size=14, bold=True, after=4)
+    add_centered("Under the Supervision of", size=12, bold=True, before=16, after=4)
+    add_centered(m["supervisor"], size=14, bold=True, after=4)
     add_centered(m["supervisor_designation"], size=12, bold=True, after=10)
     p_logo = doc.add_paragraph()
     p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_logo.paragraph_format.space_after = Pt(10)
-    p_logo.add_run().add_picture(os.path.join(ROOT, "docs", "niet_logo.png"), width=Inches(2.35))
+    p_logo.paragraph_format.space_after = Pt(8)
+    p_logo.add_run().add_picture(os.path.join(ROOT, "docs", "niet_logo_new.png"), width=Inches(2.35))
     add_centered("Department of Computer Science & Engineering\nSchool of Computer Science and Information Technology", size=12, bold=True, after=4)
-    add_centered(f"{m['institute']}\nGREATER NOIDA\n(An Autonomous Institute)\nAffiliated to\n{m['university']}", size=12.5, bold=True, after=10)
-    add_centered(m["month_year"], size=13, bold=True, after=0)
+    add_centered(f"{m['institute']}\nGREATER NOIDA\n(An Autonomous Institute)\nAffiliated to\n{m['university']}", size=14, bold=True, after=0)
     doc.add_page_break()
 
-    # ---- Certificate ----
-    add_centered("CERTIFICATE", size=16, bold=True, after=14)
-    stud_str = " and ".join(f"{n} <b>({r})</b>" for n, r in m["students"])
+    # ---- Declaration (Page i) ----
+    add_centered("DECLARATION", size=14, bold=True, after=28, before=10)
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    add_rich_runs(p, f'This is to certify that the project report entitled <b>“{m["title_inline"]}”</b> submitted by {stud_str} in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in {m["branch_title"]} of Dr. A.P.J. Abdul Kalam Technical University, Lucknow is a record of bona fide work carried out by them under my supervision and guidance during the academic session {m["session"]}.')
-    p2 = doc.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    add_rich_runs(p2, "The matter embodied in this report has not been submitted, in part or in full, to any other university or institute for the award of any degree or diploma.")
-    for line in ["", "Signature: ____________________", f"Name of mentor:- {m['supervisor']}", "CSE & M.TECH INT.", f"Designation:- {m['supervisor_designation']}", "NIET, Gr. Noida"]:
-        pl = doc.add_paragraph(line); pl.paragraph_format.space_after = Pt(8)
-    doc.add_page_break()
-
-    # ---- Declaration ----
-    add_centered("DECLARATION", size=16, bold=True, after=14)
-    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    add_rich_runs(p, f'We hereby declare that the work presented in this project report entitled <b>“{m["title_inline"]}”</b>, submitted in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in {m["branch_title"]} at {m["institute_title"]}, is an authentic record of our own work carried out under the supervision of {m["supervisor"]}, {m["supervisor_designation"]}.')
-    p2 = doc.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    add_rich_runs(p2, "The software described in this report was designed, implemented and tested by us. Wherever the work of others has been used, it has been acknowledged and cited in the references. The matter embodied in this report has not been submitted by us for the award of any other degree or diploma.")
+    p.paragraph_format.line_spacing = 1.35
+    p.paragraph_format.space_after = Pt(36)
+    add_rich_runs(p, "We hereby declare that the work presented in this report was carried out by me. We have not submitted the matter embodied in this report for the award of any degree or diploma of any other University or Institute.")
+    
     ln, lr = m["students"][0]
-    for line in ["", "Team Leader:", f"{ln} ({lr})", "________________________", "(Candidate’s Signature)", "", "Team Members:"]:
-        doc.add_paragraph(line)
-    for i, (n, r) in enumerate(m["students"], 1):
-        doc.add_paragraph(f"{i}.) {n} ({r})")
-        doc.add_paragraph("________________________")
-        doc.add_paragraph("(Candidate’s Signature)")
+    p_tl = doc.add_paragraph()
+    p_tl.paragraph_format.space_after = Pt(6)
+    r_tl = p_tl.add_run("Team Leader:")
+    r_tl.bold = True; r_tl.underline = True
+    
+    p_tln = doc.add_paragraph()
+    p_tln.paragraph_format.space_after = Pt(28)
+    r_tln = p_tln.add_run(f"{ln} (Roll No.: {lr})")
+    r_tln.italic = True
+    
+    p_sig1 = doc.add_paragraph("______________________")
+    p_sig1.paragraph_format.space_after = Pt(4)
+    p_sig1_sub = doc.add_paragraph()
+    p_sig1_sub.paragraph_format.space_after = Pt(24)
+    r_sub1 = p_sig1_sub.add_run("(Candidate’s Signature)")
+    r_sub1.italic = True
+    
+    p_tm = doc.add_paragraph()
+    p_tm.paragraph_format.space_after = Pt(8)
+    r_tm = p_tm.add_run("Team Members:")
+    r_tm.bold = True; r_tm.underline = True
+    
+    for i, (n, r) in enumerate(m["students"][1:], 1):
+        p_tmn = doc.add_paragraph()
+        p_tmn.paragraph_format.space_after = Pt(28)
+        r_mn = p_tmn.add_run(f"{i}.) {n} (Roll No.: {r})")
+        r_mn.italic = True
+        
+        p_sig2 = doc.add_paragraph("_______________________")
+        p_sig2.paragraph_format.space_after = Pt(4)
+        p_sig2_sub = doc.add_paragraph()
+        p_sig2_sub.paragraph_format.space_after = Pt(12)
+        r_sub2 = p_sig2_sub.add_run("(Candidate’s Signature)")
+        r_sub2.italic = True
     doc.add_page_break()
 
-    # ---- Acknowledgement ----
-    add_centered("ACKNOWLEDGEMENT", size=16, bold=True, after=14)
-    for txt in [
-        f"I would like to express my heartfelt gratitude to <b>{m['supervisor']}</b> for their invaluable guidance, support, and constant supervision throughout the development of this project. Their expertise and encouragement have been pivotal in shaping the project.",
-        f"I would also like to extend my thanks and appreciation to our esteemed <b>HOD ({m['hod']})</b> for her continuous motivation and support. Her encouragement has been instrumental in completing this project successfully.",
-        "Finally, I am deeply thankful to my peers and everyone who directly or indirectly contributed to this project with their knowledge, advice, and assistance."
-    ]:
-        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        add_rich_runs(p, txt)
+    # ---- Certificate (Page ii) ----
+    add_centered("CERTIFICATE", size=16, bold=True, after=36, before=10)
+    stud_str = f"<b>{m['students'][0][0]} ({m['students'][0][1]})</b> and <b>{m['students'][1][0]} ({m['students'][1][1]})</b>"
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p.paragraph_format.line_spacing = 1.35
+    p.paragraph_format.space_after = Pt(14)
+    add_rich_runs(p, f"Certified that {stud_str} have carried out the project work presented in this Project Report in partial fulfillment of the requirements for the award of <b>Bachelor of Technology</b>, <b>CSE, 3rd Year, 5th Sem</b> from <b>Noida Institute of Engineering &amp; Technology</b> under my supervision.")
+    
+    p2 = doc.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p2.paragraph_format.line_spacing = 1.35
+    p2.paragraph_format.space_after = Pt(36)
+    add_rich_runs(p2, f"The project entitled <b>{m['title_inline']}</b> is an original work of the candidates.")
+    
+    t_cert = doc.add_table(rows=1, cols=2)
+    t_cert.alignment = WD_TABLE_ALIGNMENT.CENTER
+    c_left, c_right = t_cert.rows[0].cells
+    c_left.width = Inches(3.1)
+    c_right.width = Inches(3.1)
+    p_sig_l = c_left.paragraphs[0]
+    p_sig_l.add_run("Signature:____________")
+    p_sig_r = c_right.paragraphs[0]
+    p_sig_r.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p_sig_r.add_run(f"{m['supervisor']}\n{m['supervisor_designation']}\nCSE & M.TECH INT.\nNIET, Gr. Noida")
+    doc.add_page_break()
+
+    # ---- Acknowledgement (Page iii) ----
+    add_centered("ACKNOWLEDGEMENT", size=14, bold=True, after=36, before=10)
+    p_ack1 = doc.add_paragraph(); p_ack1.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p_ack1.paragraph_format.line_spacing = 1.35
+    p_ack1.paragraph_format.space_after = Pt(14)
+    add_rich_runs(p_ack1, f"I would like to express my heartfelt gratitude to <b>{m['supervisor']}</b> for his invaluable guidance, support, and constant supervision throughout the development of this project. His expertise and encouragement have been pivotal in shaping the project.")
+    
+    p_ack2 = doc.add_paragraph(); p_ack2.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p_ack2.paragraph_format.line_spacing = 1.35
+    p_ack2.paragraph_format.space_after = Pt(14)
+    add_rich_runs(p_ack2, f"I would also like to extend my thanks and appreciation to our esteemed <b>HOD ({m['hod']})</b> for her continuous motivation and support. Their encouragement has been instrumental in completing this project successfully.")
+    
+    p_ack3 = doc.add_paragraph(); p_ack3.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p_ack3.paragraph_format.line_spacing = 1.35
+    p_ack3.paragraph_format.space_after = Pt(12)
+    add_rich_runs(p_ack3, "Finally, I am deeply thankful to my peers and everyone who directly or indirectly contributed to this project with their knowledge, advice, and assistance.")
     doc.add_page_break()
 
     # ---- Abstract ----
@@ -860,8 +975,8 @@ def build_docx(toc_entries, lof_entries, lot_entries, prelim_pages):
     # ---- TOC / LOF / LOT / Abbreviations ----
     add_centered("TABLE OF CONTENTS", size=16, bold=True, after=12)
     toc_tbl_rows = [
-        ["Certificate", prelim_pages.get("CERTIFICATE", "i")],
-        ["Declaration", prelim_pages.get("DECLARATION", "ii")],
+        ["Declaration", prelim_pages.get("DECLARATION", "i")],
+        ["Certificate", prelim_pages.get("CERTIFICATE", "ii")],
         ["Acknowledgement", prelim_pages.get("ACKNOWLEDGEMENT", "iii")],
         ["Abstract", prelim_pages.get("ABSTRACT", "iv")],
         ["List of Figures", prelim_pages.get("LIST OF FIGURES", "viii")],
